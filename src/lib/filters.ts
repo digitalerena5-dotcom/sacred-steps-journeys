@@ -48,3 +48,7 @@ export function applyFilters(list: UmrahPackage[], f: Filters) {
     return true;
   });
 }
+
+export function availableCities(list: UmrahPackage[]) {
+  return Array.from(new Set(list.map((p) => p.from))).sort();
+}
