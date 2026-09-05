@@ -1,7 +1,7 @@
 import { SlidersHorizontal } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { durationBuckets, defaultFilters, type Filters } from "@/lib/filters";
-import { departureCities, formatPKR } from "@/lib/site";
+import { cityName, formatPKR } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 function Chip({
@@ -33,10 +33,12 @@ function Controls({
   filters,
   onChange,
   airlines,
+  cities,
 }: {
   filters: Filters;
   onChange: (f: Partial<Filters>) => void;
   airlines: string[];
+  cities: string[];
 }) {
   return (
     <div className="space-y-6">
@@ -46,13 +48,9 @@ function Controls({
           <Chip active={filters.city === "all"} onClick={() => onChange({ city: "all" })}>
             All
           </Chip>
-          {departureCities.map((c) => (
-            <Chip
-              key={c.code}
-              active={filters.city === c.code}
-              onClick={() => onChange({ city: c.code })}
-            >
-              {c.name}
+          {cities.map((c) => (
+            <Chip key={c} active={filters.city === c} onClick={() => onChange({ city: c })}>
+              {cityName(c)}
             </Chip>
           ))}
         </div>
@@ -122,17 +120,19 @@ export function PackageFilters({
   filters,
   onChange,
   airlines,
+  cities,
   count,
 }: {
   filters: Filters;
   onChange: (f: Partial<Filters>) => void;
   airlines: string[];
+  cities: string[];
   count: number;
 }) {
   return (
     <>
       <div className="hidden border border-border bg-white p-6 lg:block">
-        <Controls filters={filters} onChange={onChange} airlines={airlines} />
+        <Controls filters={filters} onChange={onChange} airlines={airlines} cities={cities} />
       </div>
 
       <div className="lg:hidden">
@@ -153,7 +153,7 @@ export function PackageFilters({
               </SheetTitle>
             </SheetHeader>
             <div className="pb-8">
-              <Controls filters={filters} onChange={onChange} airlines={airlines} />
+              <Controls filters={filters} onChange={onChange} airlines={airlines} cities={cities} />
             </div>
           </SheetContent>
         </Sheet>

@@ -1,6 +1,6 @@
 import { Search } from "lucide-react";
-import { departureCities } from "@/lib/site";
-import { durationBuckets, type Filters } from "@/lib/filters";
+import { cityName } from "@/lib/site";
+import { availableCities, durationBuckets, type Filters } from "@/lib/filters";
 import type { UmrahPackage } from "@/data/packages";
 
 const occupancies = [
@@ -36,6 +36,7 @@ export function BookingSearch({
   resultCount: number;
 }) {
   const months = monthOptions(packages);
+  const cities = availableCities(packages);
 
   return (
     <section className="relative z-10 mx-auto -mt-10 max-w-[88rem] px-5 sm:px-8 md:-mt-16">
@@ -58,9 +59,9 @@ export function BookingSearch({
               onChange={(e) => onChange({ city: e.target.value })}
             >
               <option value="all">All cities</option>
-              {departureCities.map((c) => (
-                <option key={c.code} value={c.code}>
-                  {c.name} ({c.code})
+              {cities.map((c) => (
+                <option key={c} value={c}>
+                  {cityName(c)} ({c})
                 </option>
               ))}
             </select>

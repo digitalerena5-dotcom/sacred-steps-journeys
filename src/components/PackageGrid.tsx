@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { packages as allPackages, type UmrahPackage } from "@/data/packages";
-import { applyFilters, type Filters } from "@/lib/filters";
+import { applyFilters, availableCities, type Filters } from "@/lib/filters";
 import { PackageCard } from "./PackageCard";
 import { PackageFilters } from "./PackageFilters";
 import { PackageDetail } from "./PackageDetail";
@@ -20,6 +20,7 @@ export function PackageGrid({
     () => Array.from(new Set(allPackages.map((p) => p.airline))).sort(),
     [],
   );
+  const cities = useMemo(() => availableCities(allPackages), []);
   const results = useMemo(() => applyFilters(allPackages, filters), [filters]);
   const shown = results.slice(0, visibleCount);
 
@@ -43,6 +44,7 @@ export function PackageGrid({
               filters={filters}
               onChange={onChange}
               airlines={airlines}
+              cities={cities}
               count={results.length}
             />
           </div>
