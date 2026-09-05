@@ -80,9 +80,10 @@ export function Header() {
           </a>
           <a
             href="#packages"
-            className="hidden bg-emerald-deep px-5 py-2.5 text-sm font-bold text-white transition-transform hover:-translate-y-0.5 sm:inline-flex"
+            className="inline-flex bg-emerald-deep px-4 py-2.5 text-xs font-bold text-white transition-transform hover:-translate-y-0.5 sm:px-5 sm:text-sm"
           >
-            Book Your Umrah
+            <span className="sm:hidden">Book Now</span>
+            <span className="hidden sm:inline">Book Your Umrah</span>
           </a>
           <button
             type="button"
