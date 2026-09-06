@@ -1,0 +1,147 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+/*
+ * Full Umrah Package — design system.
+ * Solid colors only. No gradients.
+ */
+
+@theme inline {
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-2xl: 10px;
+  --radius-3xl: 14px;
+  --radius-4xl: 18px;
+
+  --font-serif: "DM Serif Display", "Playfair Display", Georgia, serif;
+  --font-sans: "Manrope", "Inter", system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-emerald-deep: var(--emerald-deep);
+  --color-emerald-royal: var(--emerald-royal);
+  --color-gold: var(--gold);
+  --color-sand: var(--sand);
+  --color-ivory: var(--ivory);
+  --color-sand-soft: var(--sand-soft);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-surface: var(--surface);
+
+  --shadow-panel: 0 18px 44px -24px oklch(0.3304 0.0579 177.25 / 0.35);
+  --shadow-card: 0 10px 28px -20px oklch(0.3304 0.0579 177.25 / 0.4);
+  --shadow-header: 0 1px 0 oklch(0.3304 0.0579 177.25 / 0.08), 0 10px 24px -22px oklch(0.3304 0.0579 177.25 / 0.5);
+}
+
+:root {
+  --radius: 4px;
+
+  --emerald-deep: oklch(0.3304 0.0579 177.25);
+  --emerald-royal: oklch(0.5292 0.1098 164.67);
+  --gold: oklch(0.7135 0.122 81.37);
+  --sand: oklch(0.8417 0.1085 89.53);
+  --ivory: oklch(0.979 0.0082 91.48);
+  --sand-soft: oklch(0.941 0.0197 87.52);
+  --ink: oklch(0.2383 0.0263 178.85);
+  --ink-soft: oklch(0.5093 0.0159 173.65);
+  --surface: oklch(1 0 0);
+
+  --background: var(--ivory);
+  --foreground: var(--ink);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--ink);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--ink);
+  --primary: var(--emerald-deep);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: var(--sand-soft);
+  --secondary-foreground: var(--emerald-deep);
+  --muted: var(--sand-soft);
+  --muted-foreground: var(--ink-soft);
+  --accent: var(--gold);
+  --accent-foreground: var(--emerald-deep);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.3304 0.0579 177.25 / 0.14);
+  --input: oklch(0.3304 0.0579 177.25 / 0.18);
+  --ring: var(--emerald-royal);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-serif {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+  }
+}
+
+@utility eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+@utility rule-gold {
+  border-top: 1px solid var(--color-gold);
+}
+
+@utility reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 0.8, 0.3, 1),
+    transform 0.6s cubic-bezier(0.22, 0.8, 0.3, 1);
+
+  &[data-visible="true"] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
