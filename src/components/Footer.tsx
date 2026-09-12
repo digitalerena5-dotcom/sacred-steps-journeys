@@ -1,116 +1,170 @@
-import { Facebook, Instagram, Mail, MapPin, MessageCircle, Phone, Youtube } from "lucide-react";
-import { site, waLink } from "@/lib/site";
-
-const quickLinks = [
-  { label: "Umrah Packages", href: "#packages" },
-  { label: "Umrah Services", href: "#services" },
-  { label: "Makkah & Madinah Hotels", href: "#hotels" },
-  { label: "The Umrah Journey", href: "#journey" },
-  { label: "FAQ", href: "#faq" },
-];
-
-const policies = ["Privacy Policy", "Terms & Conditions", "Refund & Cancellation Policy"];
+import { Link } from "@tanstack/react-router";
+import { Phone, MessageSquare, Mail, MapPin, ShieldAlert } from "lucide-react";
+import { companyInfo, visaDisclaimerText, getWhatsAppUrl } from "@/data/agencyData";
+import navaflyLogoWhite from "@/assets/navafly-logo-white.png";
 
 export function Footer() {
+  const currentYear = new Date().getFullYear();
+
+  const quickLinks = [
+    { label: "Home", href: "/#top" },
+    { label: "Hajj & Umrah", href: "/#hajj-umrah" },
+    { label: "Packages", href: "/#packages" },
+    { label: "Airline Partners", href: "/#airlines" },
+    { label: "Why Choose Us", href: "/#why-us" },
+    { label: "FAQs", href: "/#faq" },
+    { label: "Contact Us", href: "/contact" },
+  ];
+
+  const serviceLinks = [
+    { label: "Hajj Packages 2026/2027", href: "/#packages" },
+    { label: "14-Day Economy Umrah", href: "/#packages" },
+    { label: "15-Day Premium Umrah", href: "/#packages" },
+    { label: "21-Day Executive VIP Umrah", href: "/#packages" },
+    { label: "Makkah & Madinah Hotels", href: "/#quote" },
+    { label: "Direct Airline Flight Ticketing", href: "/#airlines" },
+    { label: "Haramain Train & GMC Transfers", href: "/#quote" },
+    { label: "Guided Holy Ziyarat", href: "/#quote" },
+  ];
+
   return (
-    <footer className="bg-emerald-deep text-white/80">
-      <div className="mx-auto max-w-[88rem] px-5 py-16 sm:px-8">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.9fr_0.8fr_1.4fr]">
+    <footer className="bg-[#0c2340] text-slate-200 border-t border-slate-800">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        {/* 4 Columns */}
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Column 1: Logo & description */}
           <div>
-            <div className="flex items-center gap-3">
-              <span className="grid size-9 place-items-center bg-gold">
-                <span className="font-serif text-lg leading-none text-emerald-deep">F</span>
-              </span>
-              <span className="font-serif text-xl text-white">{site.name}</span>
-            </div>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/80">
-              A Pakistan-based Umrah travel company arranging group and family packages to Makkah
-              and Madinah — visa, air tickets, hotels, transport and ziyarat under one booking.
+            <a href="/#top" className="inline-block transition-transform duration-200 hover:scale-102">
+              <img
+                src={navaflyLogoWhite}
+                alt="Navafly Travels"
+                className="h-11 w-auto object-contain"
+              />
+            </a>
+
+            <p className="mt-4 text-xs leading-relaxed text-slate-300">
+              {companyInfo.description}
             </p>
-            <div className="mt-6 flex gap-3">
-              {[Facebook, Instagram, Youtube].map((Icon, i) => (
-                <a
-                  key={i}
-                  href="#top"
-                  aria-label="Social profile"
-                  className="grid size-10 place-items-center border border-white/25 transition-colors hover:border-gold hover:text-gold"
-                >
-                  <Icon className="size-4" aria-hidden />
-                </a>
-              ))}
+
+            <div className="mt-5 rounded-sm bg-white/5 p-3 border border-white/10 text-[11px] text-slate-300">
+              <span className="block font-semibold text-sky-400">Office Hours:</span>
+              <span>{companyInfo.officeHours}</span>
             </div>
           </div>
 
+          {/* Column 2: Quick Links */}
           <div>
-            <p className="eyebrow text-gold">Leadership</p>
-            <ul className="mt-5 space-y-4 text-sm">
-              {site.leadership.map((l) => (
-                <li key={l.name} className="border-l-2 border-gold/60 pl-3">
-                  <p className="font-semibold text-white">{l.name}</p>
-                  <p className="text-xs text-white/70">{l.title}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <nav aria-label="Quick links">
-            <p className="eyebrow text-gold">Quick Links</p>
-            <ul className="mt-5 space-y-3 text-sm">
-              {quickLinks.map((l) => (
-                <li key={l.href}>
-                  <a href={l.href} className="transition-colors hover:text-gold">
-                    {l.label}
+            <h4 className="font-serif text-sm font-bold uppercase tracking-wider text-sky-400">
+              Quick Links
+            </h4>
+            <ul className="mt-4 space-y-2.5 text-xs">
+              {quickLinks.map((link) => (
+                <li key={link.label}>
+                  <a
+                    href={link.href}
+                    className="hover:text-white hover:underline transition-colors"
+                  >
+                    {link.label}
                   </a>
                 </li>
               ))}
             </ul>
-          </nav>
+          </div>
 
+          {/* Column 3: Services */}
           <div>
-            <p className="eyebrow text-gold">Office & Contact</p>
-            <ul className="mt-5 space-y-3.5 text-sm">
-              <li className="flex items-start gap-3">
-                <Phone className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />
-                <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="font-medium text-white hover:text-gold">
-                  {site.phone}
-                </a>
-              </li>
-              <li className="flex items-start gap-3">
-                <MessageCircle className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />
-                <a
-                  href={waLink("Assalamualaikum, I would like information about your Umrah packages.")}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:text-gold"
-                >
-                  WhatsApp: {site.phone}
-                </a>
-              </li>
-              <li className="flex items-start gap-3">
-                <Mail className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />
-                <a href={`mailto:${site.email}`} className="hover:text-gold">
-                  {site.email}
-                </a>
-              </li>
-              <li className="flex items-start gap-3">
-                <MapPin className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />
-                <span className="leading-relaxed text-white/80">{site.address}</span>
-              </li>
+            <h4 className="font-serif text-sm font-bold uppercase tracking-wider text-sky-400">
+              Pilgrimage Services
+            </h4>
+            <ul className="mt-4 space-y-2.5 text-xs">
+              {serviceLinks.map((service) => (
+                <li key={service.label}>
+                  <a
+                    href={service.href}
+                    className="hover:text-white hover:underline transition-colors"
+                  >
+                    {service.label}
+                  </a>
+                </li>
+              ))}
             </ul>
+          </div>
+
+          {/* Column 4: Contact */}
+          <div>
+            <h4 className="font-serif text-sm font-bold uppercase tracking-wider text-sky-400">
+              Contact Us
+            </h4>
+            <div className="mt-4 space-y-3 text-xs">
+              <a
+                href={`tel:${companyInfo.phoneRaw}`}
+                className="flex items-center gap-2.5 text-slate-300 hover:text-white"
+              >
+                <Phone className="size-4 text-sky-400 shrink-0" />
+                <span>{companyInfo.phone}</span>
+              </a>
+
+              <a
+                href={getWhatsAppUrl()}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-2.5 text-slate-300 hover:text-white"
+              >
+                <MessageSquare className="size-4 text-[#25D366] shrink-0" />
+                <span>WhatsApp: {companyInfo.phone}</span>
+              </a>
+
+              <a
+                href={`mailto:${companyInfo.email}`}
+                className="flex items-center gap-2.5 text-slate-300 hover:text-white"
+              >
+                <Mail className="size-4 text-sky-400 shrink-0" />
+                <span>{companyInfo.email}</span>
+              </a>
+
+              <div className="flex items-start gap-2.5 text-slate-300">
+                <MapPin className="size-4 text-sky-400 shrink-0 mt-0.5" />
+                <span>{companyInfo.address}</span>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-gold/40 pt-6 text-xs sm:flex-row sm:items-center sm:justify-between">
-          <p>&copy; {new Date().getFullYear()} {site.name}. All rights reserved.</p>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2">
-            {policies.map((p) => (
-              <li key={p}>
-                <a href="#top" className="transition-colors hover:text-gold">
-                  {p}
-                </a>
-              </li>
-            ))}
-          </ul>
+        {/* Visa Disclaimer Section in Footer */}
+        <div className="mt-12 rounded-sm border border-white/10 bg-white/5 p-4">
+          <div className="flex items-start gap-3">
+            <ShieldAlert className="size-4 text-sky-400 shrink-0 mt-0.5" />
+            <div>
+              <p className="text-xs font-bold text-sky-400 uppercase tracking-wider">
+                Official Disclaimer:
+              </p>
+              <p className="mt-1 text-xs text-slate-300 leading-relaxed">
+                {visaDisclaimerText}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Bar */}
+        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row">
+          <p>© {currentYear} {companyInfo.name}. All Rights Reserved.</p>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link to="/contact" className="hover:text-white underline">
+              Contact Us
+            </Link>
+            <span>•</span>
+            <Link to="/privacy-policy" className="hover:text-white underline">
+              Privacy Policy
+            </Link>
+            <span>•</span>
+            <Link to="/terms" className="hover:text-white underline">
+              Terms &amp; Conditions
+            </Link>
+            <span>•</span>
+            <Link to="/visa-disclaimer" className="hover:text-white underline">
+              Visa Disclaimer
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

@@ -1,26 +1,24 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
-import { BookingSearch } from "@/components/BookingSearch";
-import { TrustStats } from "@/components/TrustStats";
-import { PackageGrid } from "@/components/PackageGrid";
-import { DestinationSection } from "@/components/DestinationSection";
-import { ServicesBento } from "@/components/ServicesBento";
+import { QuickServices } from "@/components/QuickServices";
+import { HajjUmrahSection } from "@/components/HajjUmrahSection";
+import { PopularPackagesSection } from "@/components/PopularPackagesSection";
+import { AirlineCarousel } from "@/components/AirlineCarousel";
 import { WhyChooseUs } from "@/components/WhyChooseUs";
-import { JourneySteps } from "@/components/JourneySteps";
+import { HowItWorksSection } from "@/components/HowItWorksSection";
+import { AboutSection } from "@/components/AboutSection";
+import { TrustStats } from "@/components/TrustStats";
 import { Testimonials } from "@/components/Testimonials";
-import { FAQ, faqs } from "@/components/FAQ";
-import { FinalCTA } from "@/components/FinalCTA";
+import { FAQ } from "@/components/FAQ";
+import { QuoteContactSection } from "@/components/QuoteContactSection";
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
-import { packages } from "@/data/packages";
-import { applyFilters, defaultFilters, type Filters } from "@/lib/filters";
-import { site } from "@/lib/site";
+import { companyInfo, faqs } from "@/data/agencyData";
 
-const title = "Umrah Packages 2026 from Pakistan | Full Umrah Package";
+const title = `${companyInfo.name} | Hajj & Umrah Travel Agency Pakistan`;
 const description =
-  "Premium Umrah packages 2026 from Karachi, Lahore, Islamabad and Multan. Verified Makkah and Madinah hotels, Umrah visa, transport and return tickets included.";
+  "Your trusted partner for Hajj and Umrah travel from Pakistan. Complete pilgrimage solutions with verified Makkah and Madinah hotels, flights on all major airlines, and dedicated ground assistance.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -33,64 +31,58 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: Index,
+  component: IndexPage,
 });
 
-function Index() {
-  const [filters, setFilters] = useState<Filters>(defaultFilters);
-  const update = (f: Partial<Filters>) => setFilters((prev) => ({ ...prev, ...f }));
-  const resultCount = useMemo(() => applyFilters(packages, filters).length, [filters]);
-
+function IndexPage() {
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "TravelAgency",
-        name: site.name,
+        name: companyInfo.name,
         description,
-        telephone: site.phone,
-        email: site.email,
-        address: { "@type": "PostalAddress", addressCountry: "PK", streetAddress: site.address },
+        telephone: companyInfo.phone,
+        email: companyInfo.email,
+        address: {
+          "@type": "PostalAddress",
+          addressCountry: "PK",
+          addressLocality: companyInfo.city,
+          streetAddress: companyInfo.address,
+        },
         areaServed: "Pakistan",
-        founder: { "@type": "Person", name: "Sumiya Malik", jobTitle: "CEO" },
-        employee: site.leadership.map((l) => ({
-          "@type": "Person",
-          name: l.name,
-          jobTitle: l.title,
-        })),
       },
       {
         "@type": "FAQPage",
         mainEntity: faqs.map((f) => ({
           "@type": "Question",
-          name: f.q,
-          acceptedAnswer: { "@type": "Answer", text: f.a },
+          name: f.question,
+          acceptedAnswer: { "@type": "Answer", text: f.answer },
         })),
       },
     ],
   };
 
   return (
-    <div className="min-h-screen bg-ivory">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+    <div className="min-h-screen w-full overflow-x-hidden bg-white text-slate-900 scroll-smooth">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      />
       <Header />
       <main>
         <Hero />
-        <BookingSearch
-          filters={filters}
-          onChange={update}
-          packages={packages}
-          resultCount={resultCount}
-        />
-        <TrustStats />
-        <PackageGrid filters={filters} onChange={update} />
-        <DestinationSection />
-        <ServicesBento />
+        <QuickServices />
+        <HajjUmrahSection />
+        <PopularPackagesSection />
+        <AirlineCarousel />
         <WhyChooseUs />
-        <JourneySteps />
+        <HowItWorksSection />
+        <AboutSection />
+        <TrustStats />
         <Testimonials />
         <FAQ />
-        <FinalCTA />
+        <QuoteContactSection />
       </main>
       <Footer />
       <WhatsAppButton />

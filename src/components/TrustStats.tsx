@@ -1,51 +1,27 @@
-import { useEffect, useState } from "react";
-import { useReveal } from "@/hooks/use-reveal";
-
-const stats = [
-  { value: 10, suffix: "+", label: "Years of Umrah experience" },
-  { value: 12000, suffix: "+", label: "Pilgrims assisted" },
-  { value: 40, suffix: "+", label: "Trusted hotel partners" },
-  { value: 24, suffix: "/7", label: "Dedicated travel support" },
-];
-
-function Counter({ value, suffix }: { value: number; suffix: string }) {
-  const { ref, visible } = useReveal<HTMLSpanElement>(0.4);
-  const [n, setN] = useState(0);
-
-  useEffect(() => {
-    if (!visible) return;
-    const start = performance.now();
-    const dur = 1100;
-    let raf = 0;
-    const tick = (now: number) => {
-      const p = Math.min((now - start) / dur, 1);
-      setN(Math.round(value * (1 - Math.pow(1 - p, 3))));
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [visible, value]);
-
-  return (
-    <span ref={ref} className="font-serif text-[clamp(2.4rem,5vw,3.5rem)] leading-none">
-      {n.toLocaleString("en-PK")}
-      <span className="text-gold">{suffix}</span>
-    </span>
-  );
-}
+import { trustStats } from "@/data/agencyData";
 
 export function TrustStats() {
   return (
-    <section className="border-b border-border bg-ivory">
-      <div className="mx-auto grid max-w-[88rem] grid-cols-2 gap-y-10 px-5 py-14 sm:px-8 lg:grid-cols-4 lg:py-16">
-        {stats.map((s) => (
-          <div key={s.label} className="px-1 lg:border-l lg:border-border lg:first:border-l-0 lg:pl-8">
-            <div className="text-emerald-deep">
-              <Counter value={s.value} suffix={s.suffix} />
+    <section className="bg-slate-50 py-12 sm:py-16 border-b border-slate-200">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-2 gap-6 sm:gap-8 lg:grid-cols-4">
+          {trustStats.map((stat, idx) => (
+            <div
+              key={stat.label}
+              className="flex flex-col border-l-2 border-blue-600 pl-4 sm:pl-6"
+            >
+              <div className="font-serif text-3xl font-bold tracking-tight text-[#0c2340] sm:text-4xl lg:text-5xl">
+                {stat.value}
+              </div>
+              <p className="mt-2 text-sm font-bold text-slate-800 sm:text-base">
+                {stat.label}
+              </p>
+              <p className="mt-1 text-xs text-slate-500">
+                {stat.note}
+              </p>
             </div>
-            <p className="mt-3 max-w-[14rem] text-sm leading-snug text-ink-soft">{s.label}</p>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </section>
   );

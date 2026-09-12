@@ -1,8 +1,9 @@
 // Central business information. Replace the placeholder contact details below
 // with the company's real phone, WhatsApp and email before going live.
 export const site = {
-  name: "Full Umrah Package",
-  tagline: "Premium Umrah travel from Pakistan",
+  name: "Sacred Steps Journeys",
+  subname: "Full Umrah Package",
+  tagline: "Your Sacred Journey, Beautifully Planned",
   phone: "+92 315 4534652",
   whatsapp: "923154534652", // digits only, international format
   email: "info@fullumrahpackage.com",

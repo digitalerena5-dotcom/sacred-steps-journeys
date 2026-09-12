@@ -4,16 +4,10 @@ import { cityName, formatDate, formatPKR, waLink } from "@/lib/site";
 
 const included = ["Accommodation", "Transport", "Umrah visa", "Return ticket", "Premium support"];
 
-export function PackageDetail({
-  pkg,
-  onClose,
-}: {
-  pkg: UmrahPackage | null;
-  onClose: () => void;
-}) {
+export function PackageDetail({ pkg, onClose }: { pkg: UmrahPackage | null; onClose: () => void }) {
   return (
     <Dialog open={!!pkg} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="max-h-[88vh] max-w-2xl overflow-y-auto rounded-none border-border bg-ivory">
+      <DialogContent className="max-h-[88vh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-none border-border bg-ivory p-5 sm:p-6">
         {pkg && (
           <>
             <DialogHeader>
@@ -23,7 +17,7 @@ export function PackageDetail({
               </DialogTitle>
             </DialogHeader>
 
-            <dl className="grid grid-cols-2 gap-4 border-y border-border py-5 text-sm sm:grid-cols-4">
+            <dl className="grid grid-cols-1 gap-4 border-y border-border py-5 text-sm min-[420px]:grid-cols-2 sm:grid-cols-4">
               {[
                 ["Airline", pkg.airline],
                 ["Route", pkg.route],
@@ -55,7 +49,9 @@ export function PackageDetail({
                   pkg.prices[k] ? (
                     <li key={k} className="flex justify-between border-b border-border/70 py-1.5">
                       <span className="capitalize text-ink-soft">{k}</span>
-                      <span className="font-bold text-emerald-deep">{formatPKR(pkg.prices[k])}</span>
+                      <span className="font-bold text-emerald-deep">
+                        {formatPKR(pkg.prices[k])}
+                      </span>
                     </li>
                   ) : null,
                 )}
@@ -89,7 +85,7 @@ export function PackageDetail({
               )}
               target="_blank"
               rel="noreferrer"
-              className="block bg-emerald-deep py-4 text-center text-sm font-bold text-white"
+              className="flex min-h-12 items-center justify-center bg-emerald-deep py-4 text-center text-sm font-bold text-white"
             >
               Book This Package on WhatsApp
             </a>

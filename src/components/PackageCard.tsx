@@ -25,7 +25,7 @@ export function PackageCard({
         featured && "border-emerald-deep lg:col-span-2 lg:flex-row",
       )}
     >
-      <div className={cn("flex flex-1 flex-col p-6 sm:p-7", featured && "lg:max-w-[58%]")}>
+      <div className={cn("flex flex-1 flex-col p-4 sm:p-7", featured && "lg:max-w-[58%]")}>
         <div className="flex flex-wrap items-center gap-2">
           {featured && (
             <span className="eyebrow bg-gold px-2.5 py-1 text-emerald-deep">Featured</span>
@@ -40,8 +40,8 @@ export function PackageCard({
 
         <h3
           className={cn(
-            "mt-4 text-2xl leading-tight text-emerald-deep",
-            featured && "text-[clamp(1.7rem,3vw,2.3rem)]",
+            "mt-3 font-serif text-xl leading-tight text-emerald-deep sm:mt-4 sm:text-2xl",
+            featured && "text-[clamp(1.5rem,3vw,2.3rem)]",
           )}
         >
           {name}
@@ -50,7 +50,7 @@ export function PackageCard({
           {pkg.code} &middot; Group {pkg.groupCode}
         </p>
 
-        <dl className="mt-5 grid grid-cols-2 gap-y-4 text-sm">
+        <dl className="mt-4 grid grid-cols-2 gap-x-3 gap-y-3 text-xs sm:mt-5 sm:gap-y-4 sm:text-sm">
           <div className="flex min-w-0 items-start gap-2">
             <Plane className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />
             <div className="min-w-0">
@@ -101,7 +101,10 @@ export function PackageCard({
         {featured && pkg.ziyarat.length > 0 && (
           <ul className="mt-5 flex flex-wrap gap-2">
             {pkg.ziyarat.map((z) => (
-              <li key={z} className="border border-border px-2.5 py-1 text-xs font-semibold text-ink-soft">
+              <li
+                key={z}
+                className="border border-border px-2.5 py-1 text-xs font-semibold text-ink-soft"
+              >
                 {z}
               </li>
             ))}
@@ -111,7 +114,7 @@ export function PackageCard({
 
       <div
         className={cn(
-          "flex flex-col justify-between gap-5 border-t border-border bg-sand-soft p-6 sm:p-7",
+          "flex flex-col justify-between gap-5 border-t border-border bg-sand-soft p-4 sm:p-7",
           featured && "lg:w-[42%] lg:border-t-0 lg:border-l",
         )}
       >
@@ -119,12 +122,12 @@ export function PackageCard({
           <p className="text-xs font-bold tracking-wide text-ink-soft uppercase">
             Price per person (PKR)
           </p>
-          <p className="mt-2 font-serif text-[2.6rem] leading-none text-emerald-deep">
+          <p className="mt-1.5 font-serif text-[2.1rem] leading-none text-emerald-deep sm:mt-2 sm:text-[2.6rem]">
             {formatPKR(price)}
           </p>
-          <p className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-ink-soft">
-            <Users className="size-3.5 text-gold" aria-hidden /> {travelers} room · visa,
-            transport &amp; return ticket included
+          <p className="mt-1.5 flex items-center gap-1.5 text-xs font-semibold text-ink-soft">
+            <Users className="size-3.5 text-gold shrink-0" aria-hidden /> {travelers} room · visa, transport
+            &amp; return ticket included
           </p>
 
           <ul className="mt-4 space-y-1 text-xs text-ink-soft">
@@ -149,7 +152,7 @@ export function PackageCard({
           <button
             type="button"
             onClick={() => onView(pkg)}
-            className="w-full bg-emerald-deep py-3.5 text-sm font-bold text-white transition-transform hover:-translate-y-0.5"
+            className="flex min-h-12 w-full items-center justify-center bg-emerald-deep py-3.5 text-sm font-bold text-white transition-transform hover:-translate-y-0.5"
           >
             View Package
           </button>
@@ -159,7 +162,7 @@ export function PackageCard({
             )}
             target="_blank"
             rel="noreferrer"
-            className="block w-full border border-emerald-deep py-3.5 text-center text-sm font-bold text-emerald-deep transition-colors hover:bg-emerald-deep hover:text-white"
+            className="flex min-h-12 w-full items-center justify-center border border-emerald-deep py-3.5 text-center text-sm font-bold text-emerald-deep transition-colors hover:bg-emerald-deep hover:text-white"
           >
             Ask on WhatsApp
           </a>

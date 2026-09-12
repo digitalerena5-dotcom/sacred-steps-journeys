@@ -10,33 +10,219 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as HajjPackagesRouteImport } from './routes/hajj-packages'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as TourPackagesRouteImport } from './routes/tour-packages'
+import { Route as UmrahPackagesRouteImport } from './routes/umrah-packages'
+import { Route as VisaDisclaimerRouteImport } from './routes/visa-disclaimer'
+import { Route as VisaServicesRouteImport } from './routes/visa-services'
+import { Route as VisaBakuRouteImport } from './routes/visa.baku'
+import { Route as VisaDubaiRouteImport } from './routes/visa.dubai'
+import { Route as VisaSaudiRouteImport } from './routes/visa.saudi'
+import { Route as VisaTurkeyRouteImport } from './routes/visa.turkey'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HajjPackagesRoute = HajjPackagesRouteImport.update({
+  id: '/hajj-packages',
+  path: '/hajj-packages',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TourPackagesRoute = TourPackagesRouteImport.update({
+  id: '/tour-packages',
+  path: '/tour-packages',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UmrahPackagesRoute = UmrahPackagesRouteImport.update({
+  id: '/umrah-packages',
+  path: '/umrah-packages',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VisaDisclaimerRoute = VisaDisclaimerRouteImport.update({
+  id: '/visa-disclaimer',
+  path: '/visa-disclaimer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VisaServicesRoute = VisaServicesRouteImport.update({
+  id: '/visa-services',
+  path: '/visa-services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VisaBakuRoute = VisaBakuRouteImport.update({
+  id: '/visa/baku',
+  path: '/visa/baku',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VisaDubaiRoute = VisaDubaiRouteImport.update({
+  id: '/visa/dubai',
+  path: '/visa/dubai',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VisaSaudiRoute = VisaSaudiRouteImport.update({
+  id: '/visa/saudi',
+  path: '/visa/saudi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VisaTurkeyRoute = VisaTurkeyRouteImport.update({
+  id: '/visa/turkey',
+  path: '/visa/turkey',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/admin': typeof AdminRoute
+  '/contact': typeof ContactRoute
+  '/hajj-packages': typeof HajjPackagesRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/terms': typeof TermsRoute
+  '/tour-packages': typeof TourPackagesRoute
+  '/umrah-packages': typeof UmrahPackagesRoute
+  '/visa-disclaimer': typeof VisaDisclaimerRoute
+  '/visa-services': typeof VisaServicesRoute
+  '/visa/baku': typeof VisaBakuRoute
+  '/visa/dubai': typeof VisaDubaiRoute
+  '/visa/saudi': typeof VisaSaudiRoute
+  '/visa/turkey': typeof VisaTurkeyRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/admin': typeof AdminRoute
+  '/contact': typeof ContactRoute
+  '/hajj-packages': typeof HajjPackagesRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/terms': typeof TermsRoute
+  '/tour-packages': typeof TourPackagesRoute
+  '/umrah-packages': typeof UmrahPackagesRoute
+  '/visa-disclaimer': typeof VisaDisclaimerRoute
+  '/visa-services': typeof VisaServicesRoute
+  '/visa/baku': typeof VisaBakuRoute
+  '/visa/dubai': typeof VisaDubaiRoute
+  '/visa/saudi': typeof VisaSaudiRoute
+  '/visa/turkey': typeof VisaTurkeyRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/admin': typeof AdminRoute
+  '/contact': typeof ContactRoute
+  '/hajj-packages': typeof HajjPackagesRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/terms': typeof TermsRoute
+  '/tour-packages': typeof TourPackagesRoute
+  '/umrah-packages': typeof UmrahPackagesRoute
+  '/visa-disclaimer': typeof VisaDisclaimerRoute
+  '/visa-services': typeof VisaServicesRoute
+  '/visa/baku': typeof VisaBakuRoute
+  '/visa/dubai': typeof VisaDubaiRoute
+  '/visa/saudi': typeof VisaSaudiRoute
+  '/visa/turkey': typeof VisaTurkeyRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/admin'
+    | '/contact'
+    | '/hajj-packages'
+    | '/privacy-policy'
+    | '/terms'
+    | '/tour-packages'
+    | '/umrah-packages'
+    | '/visa-disclaimer'
+    | '/visa-services'
+    | '/visa/baku'
+    | '/visa/dubai'
+    | '/visa/saudi'
+    | '/visa/turkey'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/admin'
+    | '/contact'
+    | '/hajj-packages'
+    | '/privacy-policy'
+    | '/terms'
+    | '/tour-packages'
+    | '/umrah-packages'
+    | '/visa-disclaimer'
+    | '/visa-services'
+    | '/visa/baku'
+    | '/visa/dubai'
+    | '/visa/saudi'
+    | '/visa/turkey'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/admin'
+    | '/contact'
+    | '/hajj-packages'
+    | '/privacy-policy'
+    | '/terms'
+    | '/tour-packages'
+    | '/umrah-packages'
+    | '/visa-disclaimer'
+    | '/visa-services'
+    | '/visa/baku'
+    | '/visa/dubai'
+    | '/visa/saudi'
+    | '/visa/turkey'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  AdminRoute: typeof AdminRoute
+  ContactRoute: typeof ContactRoute
+  HajjPackagesRoute: typeof HajjPackagesRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
+  TermsRoute: typeof TermsRoute
+  TourPackagesRoute: typeof TourPackagesRoute
+  UmrahPackagesRoute: typeof UmrahPackagesRoute
+  VisaDisclaimerRoute: typeof VisaDisclaimerRoute
+  VisaServicesRoute: typeof VisaServicesRoute
+  VisaBakuRoute: typeof VisaBakuRoute
+  VisaDubaiRoute: typeof VisaDubaiRoute
+  VisaSaudiRoute: typeof VisaSaudiRoute
+  VisaTurkeyRoute: typeof VisaTurkeyRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +234,123 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hajj-packages': {
+      id: '/hajj-packages'
+      path: '/hajj-packages'
+      fullPath: '/hajj-packages'
+      preLoaderRoute: typeof HajjPackagesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tour-packages': {
+      id: '/tour-packages'
+      path: '/tour-packages'
+      fullPath: '/tour-packages'
+      preLoaderRoute: typeof TourPackagesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/umrah-packages': {
+      id: '/umrah-packages'
+      path: '/umrah-packages'
+      fullPath: '/umrah-packages'
+      preLoaderRoute: typeof UmrahPackagesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/visa-disclaimer': {
+      id: '/visa-disclaimer'
+      path: '/visa-disclaimer'
+      fullPath: '/visa-disclaimer'
+      preLoaderRoute: typeof VisaDisclaimerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/visa-services': {
+      id: '/visa-services'
+      path: '/visa-services'
+      fullPath: '/visa-services'
+      preLoaderRoute: typeof VisaServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/visa/baku': {
+      id: '/visa/baku'
+      path: '/visa/baku'
+      fullPath: '/visa/baku'
+      preLoaderRoute: typeof VisaBakuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/visa/dubai': {
+      id: '/visa/dubai'
+      path: '/visa/dubai'
+      fullPath: '/visa/dubai'
+      preLoaderRoute: typeof VisaDubaiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/visa/saudi': {
+      id: '/visa/saudi'
+      path: '/visa/saudi'
+      fullPath: '/visa/saudi'
+      preLoaderRoute: typeof VisaSaudiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/visa/turkey': {
+      id: '/visa/turkey'
+      path: '/visa/turkey'
+      fullPath: '/visa/turkey'
+      preLoaderRoute: typeof VisaTurkeyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  AdminRoute: AdminRoute,
+  ContactRoute: ContactRoute,
+  HajjPackagesRoute: HajjPackagesRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
+  TermsRoute: TermsRoute,
+  TourPackagesRoute: TourPackagesRoute,
+  UmrahPackagesRoute: UmrahPackagesRoute,
+  VisaDisclaimerRoute: VisaDisclaimerRoute,
+  VisaServicesRoute: VisaServicesRoute,
+  VisaBakuRoute: VisaBakuRoute,
+  VisaDubaiRoute: VisaDubaiRoute,
+  VisaSaudiRoute: VisaSaudiRoute,
+  VisaTurkeyRoute: VisaTurkeyRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -18,7 +18,7 @@ function Chip({
       type="button"
       onClick={onClick}
       className={cn(
-        "border px-3.5 py-2 text-xs font-bold transition-colors",
+        "min-h-11 border px-3.5 py-2 text-xs font-bold transition-colors",
         active
           ? "border-emerald-deep bg-emerald-deep text-white"
           : "border-border bg-white text-ink hover:border-emerald-royal",
@@ -78,11 +78,7 @@ function Controls({
             All
           </Chip>
           {airlines.map((a) => (
-            <Chip
-              key={a}
-              active={filters.airline === a}
-              onClick={() => onChange({ airline: a })}
-            >
+            <Chip key={a} active={filters.airline === a} onClick={() => onChange({ airline: a })}>
               {a}
             </Chip>
           ))}
@@ -90,9 +86,7 @@ function Controls({
       </div>
 
       <div>
-        <p className="eyebrow mb-3 text-ink-soft">
-          Max price · PKR {formatPKR(filters.maxPrice)}
-        </p>
+        <p className="eyebrow mb-3 text-ink-soft">Max price · PKR {formatPKR(filters.maxPrice)}</p>
         <input
           type="range"
           min={150000}
@@ -140,13 +134,16 @@ export function PackageFilters({
           <SheetTrigger asChild>
             <button
               type="button"
-              className="flex w-full items-center justify-center gap-2 border border-emerald-deep py-3.5 text-sm font-bold text-emerald-deep"
+              className="flex min-h-12 w-full items-center justify-center gap-2 border border-emerald-deep py-3.5 text-sm font-bold text-emerald-deep"
             >
               <SlidersHorizontal className="size-4" aria-hidden />
               Filter Packages · {count} results
             </button>
           </SheetTrigger>
-          <SheetContent side="bottom" className="max-h-[85vh] overflow-y-auto rounded-none bg-ivory">
+          <SheetContent
+            side="bottom"
+            className="max-h-[85vh] overflow-y-auto rounded-none bg-ivory"
+          >
             <SheetHeader className="px-0">
               <SheetTitle className="font-serif text-2xl text-emerald-deep">
                 Filter Packages

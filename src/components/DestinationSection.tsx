@@ -24,12 +24,12 @@ const places = [
 
 export function DestinationSection() {
   return (
-    <section id="hotels" className="scroll-mt-24 bg-ivory py-20 lg:py-28">
-      <div className="mx-auto max-w-[88rem] space-y-20 px-5 sm:px-8 lg:space-y-28">
+    <section id="hotels" className="scroll-mt-24 bg-ivory py-16 sm:py-20 lg:py-28">
+      <div className="mx-auto max-w-[88rem] space-y-16 px-4 sm:space-y-20 sm:px-8 lg:space-y-28">
         {places.map((p, i) => (
           <div
             key={p.title}
-            className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16"
+            className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16"
           >
             <Reveal className={cn("overflow-hidden", i === 1 && "lg:order-2")}>
               <img
@@ -38,13 +38,13 @@ export function DestinationSection() {
                 loading="lazy"
                 width={1024}
                 height={1280}
-                className="h-[26rem] w-full object-cover transition-transform duration-700 hover:scale-[1.03] lg:h-[34rem]"
+                className="h-64 w-full object-cover transition-transform duration-700 hover:scale-[1.03] sm:h-80 md:h-96 lg:h-[34rem]"
               />
             </Reveal>
 
             <Reveal delay={120} className={cn(i === 1 && "lg:order-1")}>
               <p className="eyebrow text-gold">{p.eyebrow}</p>
-              <h2 className="mt-4 text-[clamp(2.2rem,5vw,4rem)] leading-[1.02] text-emerald-deep">
+              <h2 className="mt-3 text-[clamp(1.9rem,5vw,4rem)] leading-[1.02] text-emerald-deep sm:mt-4">
                 {p.title}
               </h2>
               <p className="mt-6 max-w-lg text-base leading-relaxed text-ink-soft sm:text-lg">

@@ -1,140 +1,152 @@
 import { useEffect, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { Menu, Phone, X } from "lucide-react";
-import { site } from "@/lib/site";
+import { companyInfo } from "@/data/agencyData";
 import { cn } from "@/lib/utils";
 
-const nav = [
-  { label: "Home", href: "#top" },
-  { label: "Umrah Packages", href: "#packages" },
-  { label: "Services", href: "#services" },
-  { label: "Hotels", href: "#hotels" },
-  { label: "Journey", href: "#journey" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Contact", href: "#contact" },
+import navaflyLogo from "@/assets/navafly-logo-transparent.png";
+
+const navItems = [
+  { label: "Home", href: "/#top" },
+  { label: "Hajj & Umrah", href: "/#hajj-umrah" },
+  { label: "Packages", href: "/#packages" },
+  { label: "Airlines", href: "/#airlines" },
+  { label: "Why Us", href: "/#why-us" },
+  { label: "FAQs", href: "/#faq" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 20);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [open]);
+  }, [mobileOpen]);
 
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 bg-ivory transition-all duration-300",
-        scrolled ? "shadow-header" : "border-b border-border/60",
+        "fixed inset-x-0 top-0 z-50 bg-white transition-all duration-300 border-b",
+        scrolled ? "shadow-md border-emerald-950/10" : "border-slate-200",
       )}
     >
-      <div
-        className={cn(
-          "mx-auto flex max-w-[88rem] items-center gap-6 px-5 transition-all duration-300 sm:px-8",
-          scrolled ? "h-16" : "h-20",
-        )}
-      >
-        <a href="#top" className="flex min-w-0 items-center gap-3">
-          <span className="grid size-9 shrink-0 place-items-center bg-emerald-deep">
-            <span className="font-serif text-lg leading-none text-white">F</span>
-          </span>
-          <span className="min-w-0">
-            <span className="block truncate font-serif text-lg leading-tight text-emerald-deep">
-              Full Umrah Package
+      {/* Top Bar */}
+      <div className="hidden border-b border-slate-100 bg-[#0c2340] text-slate-100 text-xs py-1.5 px-4 sm:px-8 md:block">
+        <div className="mx-auto flex max-w-7xl items-center justify-between">
+          <div className="flex items-center gap-6">
+            <span className="flex items-center gap-2">
+              <span className="inline-block size-2 rounded-full bg-sky-400" />
+              Pakistan-based Hajj &amp; Umrah Pilgrimage Specialists
             </span>
-            <span className="hidden text-[0.62rem] font-semibold tracking-[0.18em] text-ink-soft uppercase sm:block">
-              Makkah &middot; Madinah &middot; Since 2014
-            </span>
-          </span>
+            <span className="hidden lg:inline text-slate-300">Office: {companyInfo.address}</span>
+          </div>
+          <div className="flex items-center gap-4">
+            <a
+              href={`tel:${companyInfo.phoneRaw}`}
+              className="hover:text-sky-300 transition-colors flex items-center gap-1.5"
+            >
+              <Phone className="size-3.5 text-sky-400" />
+              {companyInfo.phone}
+            </a>
+            <span className="text-slate-400">|</span>
+            <span className="text-slate-300">{companyInfo.officeHours}</span>
+          </div>
+        </div>
+      </div>
+
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2.5 sm:px-6 lg:px-8">
+        {/* Company Logo */}
+        <a href="/#top" className="flex items-center gap-3 group">
+          <img
+            src={navaflyLogo}
+            alt="Navafly Travels"
+            className="h-11 sm:h-12 w-auto object-contain transition-transform duration-200 group-hover:scale-102"
+          />
         </a>
 
-        <nav className="ml-auto hidden items-center gap-7 lg:flex">
-          {nav.map((item) => (
+        {/* Desktop Single-Page Navigation */}
+        <nav className="hidden items-center gap-6 lg:flex">
+          {navItems.map((item) => (
             <a
-              key={item.href}
+              key={item.label}
               href={item.href}
-              className="relative py-1 text-sm font-semibold text-ink transition-colors hover:text-emerald-royal"
+              className="py-2 text-sm font-medium text-slate-800 hover:text-[#0c2340] transition-colors"
             >
               {item.label}
             </a>
           ))}
         </nav>
 
-        <div className="ml-auto flex items-center gap-3 lg:ml-0">
+        {/* Desktop Quote Button */}
+        <div className="hidden items-center gap-3 sm:flex">
           <a
-            href={`tel:${site.phone.replace(/\s/g, "")}`}
-            className="hidden items-center gap-2 text-sm font-semibold text-emerald-deep xl:flex"
+            href="/#quote"
+            className="inline-flex items-center justify-center rounded-sm bg-[#0c2340] px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-[#07182d] transition-all"
           >
-            <Phone className="size-4 text-gold" aria-hidden />
-            {site.phone}
+            Get a Quote
           </a>
+        </div>
+
+        {/* Mobile Menu Button */}
+        <div className="flex items-center gap-2 lg:hidden">
           <a
-            href="#packages"
-            className="inline-flex bg-emerald-deep px-4 py-2.5 text-xs font-bold text-white transition-transform hover:-translate-y-0.5 sm:px-5 sm:text-sm"
+            href="/#quote"
+            className="inline-flex items-center justify-center rounded-sm bg-[#0c2340] px-3 py-1.5 text-xs font-semibold text-white"
           >
-            <span className="sm:hidden">Book Now</span>
-            <span className="hidden sm:inline">Book Your Umrah</span>
+            Quote
           </a>
           <button
             type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            className="grid size-10 shrink-0 place-items-center border border-border text-emerald-deep lg:hidden"
+            onClick={() => setMobileOpen((v) => !v)}
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            className="flex size-10 items-center justify-center rounded-sm border border-slate-300 text-slate-700 active:bg-slate-100"
           >
-            {open ? <Menu className="size-5" /> : <Menu className="size-5" />}
+            {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
         </div>
       </div>
 
-      {open && (
-        <div className="fixed inset-0 top-0 z-50 flex flex-col bg-ivory lg:hidden">
-          <div className="flex h-16 items-center justify-between px-5">
-            <span className="font-serif text-lg text-emerald-deep">Menu</span>
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              aria-label="Close menu"
-              className="grid size-10 place-items-center border border-border text-emerald-deep"
-            >
-              <X className="size-5" />
-            </button>
-          </div>
-          <nav className="flex flex-col px-5">
-            {nav.map((item) => (
+      {/* Mobile Menu Drawer */}
+      {mobileOpen && (
+        <div className="fixed inset-0 top-[60px] z-50 flex flex-col bg-white px-5 py-6 overflow-y-auto lg:hidden">
+          <nav className="flex flex-col space-y-4">
+            {navItems.map((item) => (
               <a
-                key={item.href}
+                key={item.label}
                 href={item.href}
-                onClick={() => setOpen(false)}
-                className="border-b border-border/70 py-4 font-serif text-2xl text-emerald-deep"
+                onClick={() => setMobileOpen(false)}
+                className="block border-b border-slate-100 pb-3 text-base font-semibold text-[#0c2340]"
               >
                 {item.label}
               </a>
             ))}
           </nav>
-          <div className="mt-auto space-y-3 p-5">
+
+          <div className="mt-6 flex flex-col gap-3 pt-4 border-t border-slate-200">
             <a
-              href="#packages"
-              onClick={() => setOpen(false)}
-              className="block bg-emerald-deep py-3.5 text-center text-sm font-bold text-white"
+              href="/#quote"
+              onClick={() => setMobileOpen(false)}
+              className="flex w-full items-center justify-center rounded-sm bg-[#0c2340] py-3 text-center text-sm font-semibold text-white shadow-xs"
             >
-              Book Your Umrah
+              Get a Quote
             </a>
             <a
-              href={`tel:${site.phone.replace(/\s/g, "")}`}
-              className="block border border-emerald-deep py-3.5 text-center text-sm font-bold text-emerald-deep"
+              href={`tel:${companyInfo.phoneRaw}`}
+              className="flex w-full items-center justify-center gap-2 rounded-sm border border-slate-300 py-3 text-sm font-semibold text-slate-800"
             >
-              Call {site.phone}
+              <Phone className="size-4 text-blue-600" />
+              Call: {companyInfo.phone}
             </a>
           </div>
         </div>

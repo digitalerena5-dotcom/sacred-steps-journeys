@@ -1,0 +1,210 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           String    @id @default(uuid())
+  name         String
+  username     String    @unique
+  email        String    @unique
+  passwordHash String
+  role         String    @default("STAFF") // SUPER_ADMIN, ADMIN, STAFF
+  isActive     Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  auditLogs    AuditLog[]
+}
+
+model Package {
+  id                String            @id @default(uuid())
+  code              String?
+  groupCode         String?
+  title             String
+  slug              String            @unique
+  type              String            @default("UMRAH") // HAJJ, UMRAH
+  shortDescription  String?
+  description       String?
+  price             Float             @default(0)
+  originalPrice     Float?
+  currency          String            @default("PKR")
+  durationDays      Int               @default(15)
+  durationNights    Int               @default(14)
+  departureCity     String            @default("Karachi")
+  arrivalCity       String            @default("Jeddah")
+  departureDate     String?
+  returnDate        String?
+  airline           String?
+  
+  // Accommodation & Amenities
+  hotelMakkah       String?
+  hotelMadinah      String?
+  makkahNights      Int               @default(7)
+  madinahNights      Int               @default(7)
+  roomType          String?           @default("Quad Sharing")
+  
+  mealIncluded      Boolean           @default(false)
+  transportIncluded Boolean           @default(true)
+  visaIncluded      Boolean           @default(true)
+  ziyaratIncluded   Boolean           @default(true)
+  flightIncluded    Boolean           @default(true)
+
+  featuredImage     String?
+  galleryImages     String?           // JSON array string
+
+  status            String            @default("PUBLISHED") // DRAFT, PUBLISHED, ARCHIVED
+  isFeatured        Boolean           @default(false)
+  isAvailable       Boolean           @default(true)
+  availableSeats    Int?              @default(30)
+  sortOrder         Int               @default(0)
+
+  createdBy         String?
+  updatedBy         String?
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  prices            PackagePrice[]
+  hotels            PackageHotel[]
+  flights           PackageFlight[]
+  inclusions        PackageInclusion[]
+  bookings          Booking[]
+}
+
+model PackagePrice {
+  id                String    @id @default(uuid())
+  packageId         String
+  package           Package   @relation(fields: [packageId], references: [id], onDelete: Cascade)
+  currency          String    @default("PKR")
+  basePrice         Float     @default(0)
+  discountPrice     Float?
+  
+  sharingRoomPrice  Float?
+  quadRoomPrice     Float?
+  tripleRoomPrice   Float?
+  doubleRoomPrice   Float?
+  singleRoomPrice   Float?
+
+  adultPrice        Float?
+  childPrice        Float?
+  infantPrice       Float?
+  specialPrice      Float?
+
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+}
+
+model Hotel {
+  id                        String         @id @default(uuid())
+  name                      String
+  city                      String         // Makkah | Madinah
+  starRating                Int            @default(3)
+  address                   String?
+  distanceFromHaram         String?
+  distanceFromMasjidNabawi  String?
+  description               String?
+  featuredImage             String?
+  galleryImages             String?        // JSON array string
+  createdAt                 DateTime       @default(now())
+  updatedAt                 DateTime       @updatedAt
+
+  packageHotels             PackageHotel[]
+}
+
+model PackageHotel {
+  id            String    @id @default(uuid())
+  packageId     String
+  package       Package   @relation(fields: [packageId], references: [id], onDelete: Cascade)
+  hotelId       String?
+  hotel         Hotel?    @relation(fields: [hotelId], references: [id], onDelete: SetNull)
+  hotelName     String?   // Fallback direct name
+  city          String
+  nights        Int       @default(7)
+  roomType      String?
+  distanceText  String?
+  checkInDate   String?
+  checkOutDate  String?
+}
+
+model Flight {
+  id                String          @id @default(uuid())
+  airline           String
+  airlineLogo       String?
+  flightNumber      String
+  departureAirport  String
+  arrivalAirport    String
+  departureCity     String
+  arrivalCity       String
+  departureDate     String
+  departureTime     String?
+  arrivalDate       String?
+  arrivalTime       String?
+  flightType        String          @default("DIRECT") // DIRECT, CONNECTING
+  cabinClass        String          @default("ECONOMY") // ECONOMY, PREMIUM_ECONOMY, BUSINESS, FIRST
+  baggageAllowance  String?         @default("30kg + 7kg")
+  adultPrice        Float           @default(0)
+  childPrice        Float?
+  infantPrice       Float?
+  availableSeats    Int             @default(50)
+  isAvailable       Boolean         @default(true)
+  status            String          @default("Active")
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+
+  packageFlights    PackageFlight[]
+  bookings          Booking[]
+}
+
+model PackageFlight {
+  id         String   @id @default(uuid())
+  packageId  String
+  package    Package  @relation(fields: [packageId], references: [id], onDelete: Cascade)
+  flightId   String
+  flight     Flight   @relation(fields: [flightId], references: [id], onDelete: Cascade)
+}
+
+model PackageInclusion {
+  id         String   @id @default(uuid())
+  packageId  String
+  package    Package  @relation(fields: [packageId], references: [id], onDelete: Cascade)
+  title      String
+  type       String   @default("INCLUSION") // INCLUSION, EXCLUSION
+  sortOrder  Int      @default(0)
+}
+
+model Booking {
+  id                String    @id @default(uuid())
+  bookingReference  String    @unique
+  customerName      String
+  customerEmail     String
+  customerPhone     String
+  packageId         String?
+  package           Package?  @relation(fields: [packageId], references: [id], onDelete: SetNull)
+  flightId          String?
+  flight            Flight?   @relation(fields: [flightId], references: [id], onDelete: SetNull)
+  numberOfAdults    Int       @default(1)
+  numberOfChildren  Int       @default(0)
+  numberOfInfants   Int       @default(0)
+  totalAmount       Float     @default(0)
+  currency          String    @default("PKR")
+  bookingStatus     String    @default("PENDING") // PENDING, CONFIRMED, CANCELLED, COMPLETED
+  paymentStatus     String    @default("UNPAID") // UNPAID, PARTIALLY_PAID, PAID, REFUNDED
+  notes             String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+}
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  userId     String?
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  userName   String?
+  action     String
+  entityType String
+  entityId   String?
+  details    String?
+  createdAt  DateTime @default(now())
+}

@@ -39,8 +39,8 @@ export function BookingSearch({
   const cities = availableCities(packages);
 
   return (
-    <section className="relative z-10 mx-auto -mt-10 max-w-[88rem] px-5 sm:px-8 md:-mt-16">
-      <div className="border border-border bg-white p-5 shadow-panel sm:p-7">
+    <section className="relative z-10 mx-auto -mt-8 max-w-[88rem] px-4 sm:-mt-16 sm:px-8">
+      <div className="border border-border bg-white p-4 shadow-panel sm:p-7">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <p className="eyebrow text-emerald-royal">Find your group departure</p>
           <p className="text-xs font-semibold text-ink-soft">
@@ -121,7 +121,7 @@ export function BookingSearch({
 
           <a
             href="#packages"
-            className="mt-2 inline-flex h-12 items-center justify-center gap-2 bg-emerald-deep px-7 text-sm font-bold text-white transition-transform hover:-translate-y-0.5 lg:self-end"
+            className="mt-2 inline-flex min-h-12 w-full items-center justify-center gap-2 bg-emerald-deep px-7 text-sm font-bold text-white transition-transform hover:-translate-y-0.5 lg:w-auto lg:self-end"
           >
             <Search className="size-4" aria-hidden />
             Find My Package

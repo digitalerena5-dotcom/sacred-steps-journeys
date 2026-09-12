@@ -9,7 +9,9 @@
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "backend:dev": "cd backend && npm run start:dev",
+    "backend:seed": "cd backend && npm run prisma:push && npm run prisma:seed"
   },
   "overrides": {
     "rolldown": "1.2.1"

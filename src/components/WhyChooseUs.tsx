@@ -1,32 +1,43 @@
-import { Reveal } from "./Reveal";
-
-const reasons = [
-  { n: "01", t: "Experienced Umrah Specialists", b: "A decade of arranging group departures from Karachi, Lahore, Islamabad and Multan." },
-  { n: "02", t: "Carefully Selected Hotels", b: "Every hotel listed with its real distance from the Haram — no vague promises." },
-  { n: "03", t: "Reliable Transportation", b: "Airport transfers, Makkah–Madinah transport and ziyarat, all pre-arranged." },
-  { n: "04", t: "Dedicated Customer Support", b: "One point of contact from booking until you return home." },
-  { n: "05", t: "Transparent Packages", b: "Sharing, quad, triple, double and infant pricing shown upfront in PKR." },
-  { n: "06", t: "Complete Travel Assistance", b: "Visa, tickets, accommodation and guidance — handled as one package." },
-];
+import { CheckCircle2 } from "lucide-react";
+import { whyChooseUsPoints } from "@/data/agencyData";
 
 export function WhyChooseUs() {
   return (
-    <section className="bg-emerald-deep py-20 lg:py-28">
-      <div className="mx-auto max-w-[88rem] px-5 sm:px-8">
-        <Reveal className="max-w-2xl">
-          <p className="eyebrow text-sand">Why Pilgrims Choose Us</p>
-          <h2 className="mt-4 text-[clamp(2rem,4.5vw,3.4rem)] leading-[1.06] text-white">
-            Travel With Confidence.
+    <section id="why-us" className="bg-slate-50 py-16 sm:py-24 border-b border-slate-200 scroll-mt-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="text-xs font-bold uppercase tracking-wider text-blue-600">
+            Trust &amp; Reliability
+          </p>
+          <h2 className="mt-2 font-serif text-3xl font-bold tracking-tight text-[#0c2340] sm:text-4xl">
+            Why Choose Us?
           </h2>
-        </Reveal>
+          <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
+            We combine religious reverence, transparent processes, and seasoned travel consultancy to ensure your peace of mind.
+          </p>
+        </div>
 
-        <div className="mt-14 grid gap-x-12 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
-          {reasons.map((r, i) => (
-            <Reveal key={r.n} delay={(i % 3) * 80} className="border-t border-white/20 pt-6">
-              <span className="font-serif text-2xl text-gold">{r.n}</span>
-              <h3 className="mt-3 text-xl text-white">{r.t}</h3>
-              <p className="mt-2 max-w-sm text-sm leading-relaxed text-white/75">{r.b}</p>
-            </Reveal>
+        <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {whyChooseUsPoints.map((pt, idx) => (
+            <div
+              key={pt.title}
+              className="rounded-sm border border-slate-200 bg-white p-6 shadow-xs hover:border-[#0c2340]/40 transition-colors"
+            >
+              <div className="flex items-center gap-3">
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-sm bg-[#0c2340] text-sky-400">
+                  <CheckCircle2 className="size-5" />
+                </div>
+                <span className="text-xs font-bold text-slate-400">0{idx + 1}</span>
+              </div>
+
+              <h3 className="mt-5 font-serif text-lg font-bold text-[#0c2340]">
+                {pt.title}
+              </h3>
+
+              <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
+                {pt.description}
+              </p>
+            </div>
           ))}
         </div>
       </div>

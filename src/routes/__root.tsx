@@ -77,17 +77,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Umrah Packages 2026 | Full Umrah Package" },
+      { title: "Navafly Travels | Hajj, Umrah & Airline Travel Agency Pakistan" },
       {
         name: "description",
         content:
-          "Premium Umrah packages from Pakistan with verified Makkah and Madinah hotels, visa, transport and return tickets.",
+          "Official Navafly Travels pilgrimage & airline ticketing agency. Premium Hajj & Umrah packages with verified Makkah & Madinah hotels, flights on all major airlines, and dedicated ground support.",
       },
-      { property: "og:title", content: "Umrah Packages 2026 | Full Umrah Package" },
+      { property: "og:title", content: "Navafly Travels | Hajj, Umrah & Airline Travel Agency" },
       {
         property: "og:description",
         content:
-          "Premium Umrah packages from Pakistan with verified Makkah and Madinah hotels, visa, transport and return tickets.",
+          "Official Navafly Travels pilgrimage & airline ticketing agency. Premium Hajj & Umrah packages with verified Makkah & Madinah hotels, flights on all major airlines, and dedicated ground support.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -103,7 +103,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap",
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "shortcut icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "apple-touch-icon", href: "/favicon.png" },
     ],
   }),
 
