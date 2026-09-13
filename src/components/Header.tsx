@@ -119,14 +119,14 @@ export function Header() {
 
       {/* Mobile Menu Drawer */}
       {mobileOpen && (
-        <div className="fixed inset-x-0 top-full z-50 flex h-[calc(100dvh-100%)] flex-col justify-between bg-white/98 backdrop-blur-md px-5 py-6 overflow-y-auto pb-[calc(2rem+env(safe-area-inset-bottom))] border-t border-slate-200 shadow-2xl lg:hidden animate-in fade-in slide-in-from-top-2 duration-200">
+        <div className="fixed inset-x-0 top-[64px] bottom-0 z-50 flex flex-col justify-between bg-white px-5 py-6 overflow-y-auto pb-[calc(2.5rem+env(safe-area-inset-bottom))] border-t border-slate-200 shadow-2xl lg:hidden animate-in fade-in slide-in-from-top-2 duration-200">
           <nav className="flex flex-col space-y-1">
             {navItems.map((item) => (
               <a
                 key={item.label}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center justify-between rounded-sm px-3 py-3 text-base font-semibold text-[#0c2340] hover:bg-slate-50 active:bg-slate-100 transition-colors"
+                className="flex items-center justify-between rounded-sm px-3.5 py-3 text-base font-semibold text-[#0c2340] hover:bg-slate-50 active:bg-slate-100 transition-colors"
               >
                 <span>{item.label}</span>
                 <span className="text-xs text-slate-400 font-normal">→</span>
