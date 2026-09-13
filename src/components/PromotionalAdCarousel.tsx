@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { ChevronLeft, ChevronRight, Sparkles, Clock, Calendar, CheckCircle2, MessageCircle, ArrowRight, Plane, Moon } from "lucide-react";
+import { ChevronLeft, ChevronRight, Sparkles, Calendar, CheckCircle2, MessageCircle, ArrowRight, Plane, ShieldCheck } from "lucide-react";
 import { companyInfo } from "@/data/agencyData";
 
 export interface PromoDeal {
@@ -10,8 +10,6 @@ export interface PromoDeal {
   duration: string;
   description: string;
   features: string[];
-  price: string;
-  oldPrice?: string;
   airlineNote: string;
   bgGradient: string;
   accentBorder: string;
@@ -20,7 +18,7 @@ export interface PromoDeal {
 const promoDeals: PromoDeal[] = [
   {
     id: "15-days-deal",
-    badge: "🔥 Early Bird Offer • Save 15%",
+    badge: "🔥 Early Bird Offer • Limited Quota",
     badgeColor: "bg-amber-500/10 text-amber-900 border-amber-300",
     title: "15 Days Executive Umrah Package",
     duration: "15 Days / 14 Nights",
@@ -31,8 +29,6 @@ const promoDeals: PromoDeal[] = [
       "Daily Buffet Breakfast & Full Ziyarat",
       "Saudi Visa & Complete Ground Transfers"
     ],
-    price: "PKR 265,000",
-    oldPrice: "PKR 310,000",
     airlineNote: "Direct flights from Lahore, Karachi & Islamabad",
     bgGradient: "from-blue-50 via-white to-sky-50/70",
     accentBorder: "border-blue-300",
@@ -50,8 +46,6 @@ const promoDeals: PromoDeal[] = [
       "Luxury Air-Conditioned VIP Transport",
       "Full Guidance & Religious Ziyarat Tours"
     ],
-    price: "PKR 345,000",
-    oldPrice: "PKR 395,000",
     airlineNote: "Includes confirmed return flight & 24/7 staff",
     bgGradient: "from-sky-50 via-white to-blue-50/60",
     accentBorder: "border-blue-400",
@@ -69,9 +63,7 @@ const promoDeals: PromoDeal[] = [
       "Any Departure Date from Any Pakistani Airport",
       "Dedicated On-Ground Concierge in Makkah"
     ],
-    price: "Customized Quote",
-    oldPrice: "No Hidden Costs",
-    airlineNote: "Tailored to your family size and personal budget",
+    airlineNote: "Tailored to your family size and personal preferences",
     bgGradient: "from-amber-50/40 via-white to-sky-50/50",
     accentBorder: "border-amber-300",
   },
@@ -88,9 +80,7 @@ const promoDeals: PromoDeal[] = [
       "Extra Baggage Allowance (2x23kg + Zamzam)",
       "Transit & Direct Flight Options Available"
     ],
-    price: "Special Group Fares",
-    oldPrice: "Call For Best Rate",
-    airlineNote: "Exclusive agency group fare discounts",
+    airlineNote: "Exclusive agency group allocations with trusted airlines",
     bgGradient: "from-slate-50 via-white to-blue-50/70",
     accentBorder: "border-blue-300",
   },
@@ -122,7 +112,7 @@ export function PromotionalAdCarousel() {
 
   const activeDeal = promoDeals[currentIndex];
   const whatsappUrl = `https://wa.me/${companyInfo.whatsapp.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
-    `Assalam-o-Alaikum Navafly Travels, I am interested in the special offer: ${activeDeal.title} (${activeDeal.duration}). Please share full itinerary and price details.`
+    `Assalam-o-Alaikum Navafly Travels, I am interested in the special offer: ${activeDeal.title} (${activeDeal.duration}). Please share full itinerary and package details.`
   )}`;
 
   return (
@@ -138,13 +128,13 @@ export function PromotionalAdCarousel() {
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-900 font-sans">
               <Sparkles className="size-3.5 text-amber-600 animate-pulse" />
-              <span>Limited-Time Promotional Offers</span>
+              <span>Special Featured Packages</span>
             </div>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#0c2340] sm:text-3xl lg:text-4xl">
               Featured Umrah &amp; Travel Specials
             </h2>
             <p className="mt-1 text-sm text-slate-600 sm:text-base">
-              Handcrafted packages with exclusive discount pricing and guaranteed direct flight seats.
+              Handcrafted packages with guaranteed direct flight seats, verified hotels, and dedicated ground support.
             </p>
           </div>
 
@@ -216,21 +206,18 @@ export function PromotionalAdCarousel() {
                 </div>
               </div>
 
-              {/* Right Column: Pricing Box & Action CTAs */}
+              {/* Right Column: Inquiry & Customization Card (No Prices) */}
               <div className="lg:col-span-4 flex flex-col justify-center rounded-xl bg-white p-5 sm:p-6 border border-slate-200 shadow-md text-center">
-                <div className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                  Exclusive Package Price
+                <div className="inline-flex items-center justify-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-800 bg-blue-50 py-1 px-3 rounded-full mx-auto">
+                  <ShieldCheck className="size-3.5 text-blue-600" />
+                  <span>Personalized Package</span>
                 </div>
-                {activeDeal.oldPrice && (
-                  <div className="mt-1 text-xs text-slate-400 line-through">
-                    {activeDeal.oldPrice}
-                  </div>
-                )}
-                <div className="mt-1 text-2xl sm:text-3xl font-black text-[#0c2340] font-sans tracking-tight">
-                  {activeDeal.price}
+
+                <div className="mt-3 text-lg sm:text-xl font-black text-[#0c2340] font-sans tracking-tight">
+                  Customized Quotation
                 </div>
-                <div className="text-[11px] text-slate-500 mt-0.5">
-                  Per person (inclusive of taxes &amp; visa assistance)
+                <div className="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                  Tailored according to your travel dates, preferred hotels near Haram, and airline requirements.
                 </div>
 
                 {/* Action Buttons */}
