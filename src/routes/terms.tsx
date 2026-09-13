@@ -19,23 +19,23 @@ export const Route = createFileRoute("/terms")({
 
 function TermsPage() {
   return (
-    <div className="min-h-screen bg-white text-slate-900">
+    <div className="min-h-screen bg-white text-slate-900 font-sans">
       <Header />
-      <main className="pt-24 sm:pt-32">
-        <section className="bg-[#0c2340] py-14 sm:py-16 text-white">
+      <main className="pt-24 sm:pt-32 font-sans">
+        <section className="bg-gradient-to-b from-sky-50/80 via-white to-slate-50 py-14 sm:py-20 text-slate-900 border-b border-slate-200 font-sans">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
-            <h1 className="font-serif text-3xl font-bold tracking-tight sm:text-4xl">
+            <h1 className="font-sans text-3xl font-bold tracking-tight sm:text-4xl text-[#0c2340]">
               Terms &amp; Conditions
             </h1>
-            <p className="mt-3 text-sm text-slate-200">
+            <p className="mt-3 text-sm text-slate-600 font-sans">
               Booking policies, ticketing terms, and service conditions • {companyInfo.name}
             </p>
           </div>
         </section>
 
-        <section className="py-16 sm:py-20 border-b border-slate-200">
+        <section className="py-14 sm:py-20 border-b border-slate-200 font-sans">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 prose prose-slate">
-            <h2 className="font-serif text-xl font-bold text-[#0c2340]">1. Booking &amp; Reservations</h2>
+            <h2 className="font-sans text-xl font-bold text-[#0c2340]">1. Booking &amp; Reservations</h2>
             <p className="text-sm text-slate-600 leading-relaxed">
               All bookings for Hajj, Umrah, holiday packages, and airline flights are subject to confirmation upon receipt of agreed advance payments and passport documents. Initial package quotes remain subject to airline tariff adjustments and currency exchange fluctuation until final ticketing.
             </p>

@@ -20,32 +20,32 @@ export const Route = createFileRoute("/visa-disclaimer")({
 
 function VisaDisclaimerPage() {
   return (
-    <div className="min-h-screen bg-white text-slate-900">
+    <div className="min-h-screen bg-white text-slate-900 font-sans">
       <Header />
-      <main className="pt-24 sm:pt-32">
+      <main className="pt-24 sm:pt-32 font-sans">
         {/* Banner */}
-        <section className="bg-[#0c2340] py-14 sm:py-16 text-white">
+        <section className="bg-gradient-to-b from-sky-50/80 via-white to-slate-50 py-14 sm:py-20 text-slate-900 border-b border-slate-200 font-sans">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#c5a059]">
+            <span className="text-xs font-bold uppercase tracking-wider text-blue-600 font-sans">
               Transparency &amp; Consumer Trust
             </span>
-            <h1 className="mt-2 font-serif text-3xl font-bold tracking-tight sm:text-4xl">
+            <h1 className="mt-2 font-sans text-3xl font-bold tracking-tight sm:text-4xl text-[#0c2340]">
               Official Visa Disclaimer
             </h1>
-            <p className="mt-3 text-sm text-slate-200">
+            <p className="mt-3 text-sm text-slate-600 font-sans">
               Clear disclosure regarding visa application assistance and government authority.
             </p>
           </div>
         </section>
 
         {/* Primary Statement Box */}
-        <section className="py-12 border-b border-amber-200 bg-amber-50/60">
+        <section className="py-12 border-b border-blue-200 bg-blue-50/60 font-sans">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-            <div className="rounded-sm border-2 border-amber-300 bg-white p-6 sm:p-8 shadow-xs">
+            <div className="rounded-sm border border-blue-300 bg-white p-6 sm:p-8 shadow-xs">
               <div className="flex items-start gap-4">
-                <ShieldAlert className="size-8 text-amber-700 shrink-0 mt-1" />
+                <ShieldAlert className="size-8 text-blue-700 shrink-0 mt-1" />
                 <div>
-                  <h2 className="font-serif text-xl font-bold text-amber-950">
+                  <h2 className="font-sans text-xl font-bold text-[#0c2340]">
                     Mandatory Regulatory Notice
                   </h2>
                   <p className="mt-3 text-base text-slate-800 font-medium leading-relaxed">

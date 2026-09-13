@@ -86,32 +86,32 @@ function TourPackagesPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-white text-slate-900">
+    <div className="min-h-screen bg-white text-slate-900 font-sans">
       <Header />
-      <main className="pt-24 sm:pt-32">
+      <main className="pt-24 sm:pt-32 font-sans">
         {/* Banner */}
-        <section className="bg-[#0c2340] py-16 sm:py-20 text-white">
+        <section className="bg-gradient-to-b from-sky-50/80 via-white to-slate-50 py-14 sm:py-20 text-slate-900 border-b border-slate-200 font-sans">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#c5a059]">
+            <span className="text-xs font-bold uppercase tracking-wider text-blue-600 font-sans">
               Curated Travel Packages
             </span>
-            <h1 className="mt-2 font-serif text-3xl font-bold tracking-tight sm:text-5xl">
+            <h1 className="mt-2 font-sans text-3xl font-bold tracking-tight sm:text-5xl text-[#0c2340]">
               International Tour &amp; Holiday Packages
             </h1>
-            <p className="mt-4 mx-auto max-w-2xl text-base text-slate-200 sm:text-lg">
+            <p className="mt-4 mx-auto max-w-2xl text-base text-slate-600 sm:text-lg font-sans">
               Carefully designed group and family itineraries with full visa assistance, certified hotels, and travel guidance from Pakistan.
             </p>
           </div>
         </section>
 
         {/* Tour Grid */}
-        <section className="py-16 sm:py-24 border-b border-slate-200">
+        <section className="py-14 sm:py-20 border-b border-slate-200 font-sans">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {allTourPackages.map((tour) => (
                 <div
                   key={tour.id}
-                  className="flex flex-col overflow-hidden rounded-sm border border-slate-200 bg-white shadow-xs hover:border-[#0c2340] hover:shadow-md transition-all"
+                  className="flex flex-col overflow-hidden rounded-sm border border-slate-200 bg-white shadow-xs hover:border-[#0c2340] hover:shadow-md transition-all font-sans"
                 >
                   <div className="relative h-64 w-full overflow-hidden bg-slate-100">
                     <img
@@ -121,7 +121,7 @@ function TourPackagesPage() {
                       loading="lazy"
                     />
                     <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-sm bg-[#0c2340]/85 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-xs">
-                      <MapPin className="size-3 text-[#c5a059]" />
+                      <MapPin className="size-3 text-sky-300" />
                       <span>{tour.country}</span>
                     </div>
                     <div className="absolute bottom-3 right-3 rounded-sm bg-white/95 px-2.5 py-1 text-xs font-bold text-slate-800 shadow-xs">
@@ -131,7 +131,7 @@ function TourPackagesPage() {
 
                   <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
                     <div>
-                      <h2 className="font-serif text-2xl font-bold text-[#0c2340]">
+                      <h2 className="font-sans text-2xl font-bold text-[#0c2340]">
                         {tour.title}
                       </h2>
 
@@ -139,7 +139,7 @@ function TourPackagesPage() {
                         <span className="block text-[11px] font-semibold text-slate-500 uppercase">
                           Starting From:
                         </span>
-                        <span className="font-serif text-2xl font-bold text-[#0c2340]">
+                        <span className="font-sans text-2xl font-bold text-[#0c2340]">
                           {tour.price}
                         </span>
                         <span className="block text-[10px] text-slate-500">Includes visa support &amp; accommodation</span>

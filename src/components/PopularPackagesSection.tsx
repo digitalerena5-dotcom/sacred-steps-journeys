@@ -11,45 +11,45 @@ export interface PilgrimagePackage {
 
 const packagesList: PilgrimagePackage[] = [
   {
-    id: "umrah-economy",
-    name: "14-Day Economy Umrah",
-    duration: "14 Days / 13 Nights",
+    id: "umrah-15days",
+    name: "15-Day Umrah Package",
+    duration: "15 Days / 14 Nights",
     category: "umrah",
-    note: "Quad & family sharing options with confirmed shuttle service to Haram",
+    note: "Economy & 4-Star hotel options close to Haram in Makkah & Madinah",
     inclusions: [
       "Umrah Visa Assistance",
-      "Return Flight Ticket",
-      "Makkah & Madinah Hotel",
+      "Direct / Connecting Flights",
+      "Makkah & Madinah Hotels",
       "Air-Conditioned Transport",
       "Guided Ziyarat Arrangements",
     ],
   },
   {
-    id: "umrah-premium",
-    name: "15-Day Premium Umrah",
-    duration: "15 Days / 14 Nights",
+    id: "umrah-21days",
+    name: "21-Day Umrah Package",
+    duration: "21 Days / 20 Nights",
     category: "umrah",
-    note: "Walking distance 4-star hotels on Ibrahim Khalil Road",
+    note: "Extended stay with premium walking-distance properties & luxury transfers",
     inclusions: [
-      "Umrah Visa Assistance",
-      "Direct Airline Flights",
-      "Close to Haram Hotel",
-      "Intercity Transport / Train",
-      "Full Ziyarat in Both Holy Cities",
+      "Express Visa Assistance",
+      "Confirmed Airline Tickets",
+      "Extended Stay in Holy Cities",
+      "Haramain Train / AC Coasters",
+      "Comprehensive Ziyarat Tour",
     ],
   },
   {
-    id: "umrah-vip",
-    name: "21-Day Executive VIP Umrah",
-    duration: "21 Days / 20 Nights",
+    id: "umrah-customized",
+    name: "Customized Umrah Option",
+    duration: "Flexible Duration & Dates",
     category: "umrah",
-    note: "5-Star Clock Tower & front row Madinah properties",
+    note: "Design your bespoke pilgrimage with tailored dates, hotels, and private GMC",
     inclusions: [
-      "Express Visa Assistance",
-      "Saudi Airlines / Direct Flights",
-      "5-Star Front Row Hotels",
-      "Private GMC Chauffeur",
-      "Executive Ground Support",
+      "Custom Flight & Dates",
+      "Handpicked 3★ to 5★ Hotels",
+      "Private VIP GMC Transfers",
+      "Tailored Family Suites",
+      "Dedicated 24/7 Ground Support",
     ],
   },
   {
@@ -57,7 +57,7 @@ const packagesList: PilgrimagePackage[] = [
     name: "Hajj Pilgrimage Package",
     duration: "Shifting & Non-Shifting",
     category: "hajj",
-    note: "Official MORA & Saudi Nusuk season coordination",
+    note: "Official MORA & Saudi Nusuk season coordination with full guidance",
     inclusions: [
       "Hajj Visa Assistance",
       "Mina & Arafat Maktab Camp",
@@ -70,36 +70,36 @@ const packagesList: PilgrimagePackage[] = [
 
 export function PopularPackagesSection() {
   return (
-    <section id="packages" className="bg-slate-50 py-16 sm:py-24 border-b border-slate-200 scroll-mt-24">
+    <section id="packages" className="bg-slate-50 py-14 sm:py-20 border-b border-slate-200 scroll-mt-24 font-sans">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs font-bold uppercase tracking-wider text-blue-600">
+          <p className="text-xs font-bold uppercase tracking-wider text-blue-600 font-sans">
             Sacred Journeys
           </p>
-          <h2 className="mt-2 font-serif text-3xl font-bold tracking-tight text-[#0c2340] sm:text-4xl">
+          <h2 className="mt-2 text-2xl sm:text-4xl font-bold tracking-tight text-[#0c2340] font-sans">
             Popular Pilgrimage Packages
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
+          <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-600 font-sans">
             Complete Hajj and Umrah travel arrangements with verified hotel proximity, group flights, and complete logistical assistance.
           </p>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 sm:mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {packagesList.map((pkg) => (
             <div
               key={pkg.id}
-              className="flex flex-col justify-between rounded-sm border border-slate-200 bg-white p-6 shadow-xs hover:border-[#0c2340] hover:shadow-md transition-all"
+              className="flex flex-col justify-between rounded-sm border border-slate-200 bg-white p-5 sm:p-6 shadow-xs hover:border-[#0c2340] hover:shadow-md transition-all font-sans"
             >
               <div>
-                <span className="inline-block rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-700">
+                <span className="inline-block rounded-full bg-blue-50 border border-blue-200/80 px-2.5 py-0.5 text-[11px] font-bold text-blue-800">
                   {pkg.duration}
                 </span>
 
-                <h3 className="mt-4 font-serif text-xl font-bold text-[#0c2340]">
+                <h3 className="mt-3.5 text-lg sm:text-xl font-bold text-[#0c2340] font-sans">
                   {pkg.name}
                 </h3>
 
-                <div className="mt-4 rounded-sm bg-slate-50 p-3.5 border border-slate-100">
+                <div className="mt-3.5 rounded-sm bg-slate-50 p-3 border border-slate-100">
                   <p className="text-xs text-slate-700 font-medium leading-relaxed">
                     {pkg.note}
                   </p>
@@ -112,7 +112,7 @@ export function PopularPackagesSection() {
                   <ul className="mt-3 space-y-2">
                     {pkg.inclusions.map((inc) => (
                       <li key={inc} className="flex items-center gap-2 text-xs text-slate-600">
-                        <Check className="size-3.5 text-[#0c2340] shrink-0" />
+                        <Check className="size-3.5 text-blue-600 shrink-0" />
                         <span>{inc}</span>
                       </li>
                     ))}
@@ -123,9 +123,9 @@ export function PopularPackagesSection() {
               <div className="mt-6 pt-4 border-t border-slate-100">
                 <a
                   href="#quote"
-                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-sm bg-[#0c2340] px-4 py-2.5 text-center text-xs font-bold text-white shadow-xs hover:bg-[#07182d] transition-colors"
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-sm bg-[#0c2340] px-4 py-2.5 text-center text-xs font-bold text-white shadow-xs active:bg-[#07182d] hover:bg-[#07182d] transition-colors"
                 >
-                  <span>Get Details</span>
+                  <span>Select &amp; Inquire</span>
                   <ArrowRight className="size-3.5" />
                 </a>
               </div>

@@ -24,30 +24,30 @@ function BakuVisaPage() {
   const dest = visaDestinations.find((d) => d.id === "baku")!;
 
   return (
-    <div className="min-h-screen bg-white text-slate-900">
+    <div className="min-h-screen bg-white text-slate-900 font-sans">
       <Header />
-      <main className="pt-24 sm:pt-32">
+      <main className="pt-24 sm:pt-32 font-sans">
         {/* Banner */}
-        <section className="bg-[#0c2340] py-16 sm:py-20 text-white">
+        <section className="bg-gradient-to-b from-sky-50/80 via-white to-slate-50 py-14 sm:py-20 text-slate-900 border-b border-slate-200 font-sans">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#c5a059]">
+            <span className="text-xs font-bold uppercase tracking-wider text-blue-600 font-sans">
               Destination Visa Guide
             </span>
-            <h1 className="mt-2 font-serif text-3xl font-bold tracking-tight sm:text-5xl">
+            <h1 className="mt-2 font-sans text-3xl font-bold tracking-tight sm:text-5xl text-[#0c2340]">
               Azerbaijan – Baku Tourist Visa Assistance
             </h1>
-            <p className="mt-4 mx-auto max-w-2xl text-base text-slate-200 sm:text-lg">
+            <p className="mt-4 mx-auto max-w-2xl text-base text-slate-600 sm:text-lg font-sans">
               {dest.shortDescription}
             </p>
           </div>
         </section>
 
         {/* Disclaimer Notice */}
-        <div className="border-b border-amber-200 bg-amber-50 py-4">
+        <div className="border-b border-blue-200 bg-blue-50/70 py-4 font-sans">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex items-center gap-3">
-            <ShieldAlert className="size-5 text-amber-700 shrink-0" />
-            <p className="text-xs text-amber-900 leading-relaxed">
-              <strong>Important Notice:</strong> {visaDisclaimerText}
+            <ShieldAlert className="size-5 text-blue-700 shrink-0" />
+            <p className="text-xs text-slate-700 leading-relaxed font-sans">
+              <strong className="text-[#0c2340]">Important Notice:</strong> {visaDisclaimerText}
             </p>
           </div>
         </div>

@@ -33,7 +33,7 @@ function AirlineLogoBadge({ airline }: { airline: AirlineItem }) {
             EK
           </span>
           <div className="text-left">
-            <span className="block font-serif text-base font-bold tracking-tight text-[#D71921]">
+            <span className="block font-sans text-base font-bold tracking-tight text-[#D71921]">
               Emirates
             </span>
           </div>
@@ -44,7 +44,7 @@ function AirlineLogoBadge({ airline }: { airline: AirlineItem }) {
       return (
         <div className="flex items-center gap-2.5">
           <div className="flex size-7 items-center justify-center rounded-full bg-[#5C0632] text-white">
-            <span className="font-serif text-xs font-bold">Q</span>
+            <span className="font-sans text-xs font-bold">Q</span>
           </div>
           <div className="text-left">
             <span className="block text-xs font-black tracking-wider text-[#5C0632] uppercase">
@@ -92,11 +92,11 @@ function AirlineLogoBadge({ airline }: { airline: AirlineItem }) {
     case "etihad":
       return (
         <div className="flex items-center gap-2">
-          <div className="flex size-7 items-center justify-center rounded-sm bg-[#BD8B26] text-white font-serif font-bold text-xs">
+          <div className="flex size-7 items-center justify-center rounded-sm bg-[#BD8B26] text-white font-sans font-bold text-xs">
             EY
           </div>
           <div className="text-left">
-            <span className="block font-serif text-sm font-bold tracking-widest text-[#855B14] uppercase">
+            <span className="block font-sans text-sm font-bold tracking-widest text-[#855B14] uppercase">
               ETIHAD
             </span>
             <span className="block text-[9px] font-semibold text-slate-500 tracking-wider">
@@ -144,7 +144,7 @@ function AirlineLogoBadge({ airline }: { airline: AirlineItem }) {
             BA
           </div>
           <div className="text-left">
-            <span className="block text-xs font-serif font-bold tracking-wide text-[#075AAA] uppercase">
+            <span className="block text-xs font-sans font-bold tracking-wide text-[#075AAA] uppercase">
               BRITISH AIRWAYS
             </span>
           </div>
@@ -246,51 +246,51 @@ export function AirlineCarousel() {
   const list = [...airlines, ...airlines];
 
   return (
-    <section id="airlines" className="bg-[#0c2340] py-14 text-white overflow-hidden border-y border-blue-950/40 scroll-mt-24">
+    <section id="airlines" className="bg-gradient-to-b from-sky-50/40 via-white to-sky-50/30 py-14 sm:py-16 text-slate-800 overflow-hidden border-y border-slate-200 scroll-mt-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header matching user's banner */}
+        {/* Header matching light theme */}
         <div className="text-center max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/40 bg-white/5 px-3.5 py-1 text-xs font-semibold text-sky-300">
+          <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50/80 px-3.5 py-1 text-xs font-semibold text-blue-800 font-sans">
             <Plane className="size-3.5" />
             <span>Official Airline Ticketing Partner</span>
           </div>
 
-          <h2 className="mt-3 font-serif text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl">
+          <h2 className="mt-3 font-sans text-2xl font-bold tracking-tight text-[#0c2340] sm:text-3xl lg:text-4xl">
             Fly With All Major Airlines
           </h2>
-          <p className="mt-2 text-sm text-slate-300 sm:text-base">
+          <p className="mt-2 text-sm text-slate-600 sm:text-base font-sans leading-relaxed">
             Guaranteed seats &amp; direct/connecting flights from Karachi, Lahore, Islamabad, Multan, and Peshawar.
           </p>
 
           {/* 4 Feature Badges */}
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs text-slate-300">
-            <div className="flex items-center gap-1.5">
-              <ShieldCheck className="size-4 text-sky-400" />
-              <span>Unbeatable Group Fares</span>
+          <div className="mt-5 sm:mt-6 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-4 text-xs text-slate-700 font-sans">
+            <div className="flex items-center gap-2 rounded-sm bg-white p-2.5 sm:py-2 sm:px-3 border border-slate-200 shadow-xs">
+              <ShieldCheck className="size-4 shrink-0 text-blue-600" />
+              <span className="truncate font-medium">Unbeatable Group Fares</span>
             </div>
-            <div className="flex items-center gap-1.5">
-              <Headphones className="size-4 text-sky-400" />
-              <span>24/7 Ticketing Support</span>
+            <div className="flex items-center gap-2 rounded-sm bg-white p-2.5 sm:py-2 sm:px-3 border border-slate-200 shadow-xs">
+              <Headphones className="size-4 shrink-0 text-blue-600" />
+              <span className="truncate font-medium">24/7 Ticketing Support</span>
             </div>
-            <div className="flex items-center gap-1.5">
-              <CalendarCheck2 className="size-4 text-sky-400" />
-              <span>Instant Seat Confirmation</span>
+            <div className="flex items-center gap-2 rounded-sm bg-white p-2.5 sm:py-2 sm:px-3 border border-slate-200 shadow-xs">
+              <CalendarCheck2 className="size-4 shrink-0 text-blue-600" />
+              <span className="truncate font-medium">Instant Confirmation</span>
             </div>
-            <div className="flex items-center gap-1.5">
-              <Globe2 className="size-4 text-sky-400" />
-              <span>Domestic &amp; International Routes</span>
+            <div className="flex items-center gap-2 rounded-sm bg-white p-2.5 sm:py-2 sm:px-3 border border-slate-200 shadow-xs">
+              <Globe2 className="size-4 shrink-0 text-blue-600" />
+              <span className="truncate font-medium">Global Flight Routes</span>
             </div>
           </div>
         </div>
       </div>
 
       {/* Infinite Smooth Carousel */}
-      <div className="mt-10 relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-        <div className="animate-marquee gap-5 py-2">
+      <div className="mt-8 sm:mt-10 relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+        <div className="animate-marquee gap-3 sm:gap-5 py-2">
           {list.map((airline, idx) => (
             <div
               key={`${airline.code}-${idx}`}
-              className="flex h-16 min-w-[210px] shrink-0 items-center justify-center rounded-md border border-slate-700/80 bg-white px-5 shadow-sm transition-all hover:scale-105 hover:border-sky-400"
+              className="flex h-14 sm:h-16 min-w-[175px] sm:min-w-[210px] shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white px-3.5 sm:px-5 shadow-xs transition-all hover:scale-105 hover:border-blue-500 hover:shadow-md"
             >
               <AirlineLogoBadge airline={airline} />
             </div>
@@ -299,10 +299,10 @@ export function AirlineCarousel() {
       </div>
 
       {/* Direct Call to Action */}
-      <div className="mt-8 text-center">
+      <div className="mt-6 sm:mt-8 px-4 text-center">
         <a
           href="#quote"
-          className="inline-flex items-center gap-2 rounded-sm bg-blue-600 px-6 py-2.5 text-xs font-bold text-white shadow-md hover:bg-blue-700 transition-colors"
+          className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-sm bg-[#0c2340] px-6 py-3 sm:py-2.5 text-xs font-bold text-white shadow-xs active:bg-[#07182d] hover:bg-[#07182d] transition-colors font-sans"
         >
           <Plane className="size-3.5" />
           <span>Inquire Flight Bookings &amp; Group Fares</span>

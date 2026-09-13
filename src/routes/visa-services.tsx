@@ -23,34 +23,34 @@ export const Route = createFileRoute("/visa-services")({
 
 function VisaServicesPage() {
   return (
-    <div className="min-h-screen bg-white text-slate-900">
+    <div className="min-h-screen bg-white text-slate-900 font-sans">
       <Header />
-      <main className="pt-24 sm:pt-32">
+      <main className="pt-24 sm:pt-32 font-sans">
         {/* Banner */}
-        <section className="bg-[#0c2340] py-16 sm:py-20 text-white">
+        <section className="bg-gradient-to-b from-sky-50/80 via-white to-slate-50 py-14 sm:py-20 text-slate-900 border-b border-slate-200 font-sans">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#c5a059]">
+            <p className="text-xs font-bold uppercase tracking-wider text-blue-600 font-sans">
               Application Guidance &amp; File Preparation
             </p>
-            <h1 className="mt-2 font-serif text-3xl font-bold tracking-tight sm:text-5xl">
+            <h1 className="mt-2 font-sans text-3xl font-bold tracking-tight sm:text-5xl text-[#0c2340]">
               Visit Visa &amp; Tourist Visa Services
             </h1>
-            <p className="mt-4 mx-auto max-w-2xl text-base text-slate-200 sm:text-lg">
+            <p className="mt-4 mx-auto max-w-2xl text-base text-slate-600 sm:text-lg font-sans">
               Plan your next international trip with professional visa assistance.
             </p>
           </div>
         </section>
 
         {/* Official Disclaimer Banner */}
-        <section className="border-b border-amber-200 bg-amber-50/70 py-5">
+        <section className="border-b border-blue-200 bg-blue-50/70 py-4 sm:py-5 font-sans">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex items-start gap-3">
-              <ShieldAlert className="size-5 text-amber-700 shrink-0 mt-0.5" />
+              <ShieldAlert className="size-5 text-blue-700 shrink-0 mt-0.5" />
               <div>
-                <strong className="text-xs font-bold uppercase tracking-wider text-amber-900">
+                <strong className="text-xs font-bold uppercase tracking-wider text-[#0c2340]">
                   Legal &amp; Regulatory Notice:
                 </strong>
-                <p className="mt-0.5 text-xs text-amber-900 leading-relaxed">
+                <p className="mt-0.5 text-xs text-slate-700 leading-relaxed font-sans">
                   {visaDisclaimerText}
                 </p>
               </div>
@@ -59,27 +59,27 @@ function VisaServicesPage() {
         </section>
 
         {/* Detailed Destinations Grid */}
-        <section className="py-16 sm:py-24 border-b border-slate-200">
+        <section className="py-14 sm:py-20 border-b border-slate-200 font-sans">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-3xl text-center">
-              <h2 className="font-serif text-2xl font-bold text-[#0c2340] sm:text-3xl">
+              <h2 className="font-sans text-2xl font-bold text-[#0c2340] sm:text-3xl">
                 Supported Destinations for Pakistani Travelers
               </h2>
-              <p className="mt-3 text-sm text-slate-600 sm:text-base">
+              <p className="mt-3 text-sm text-slate-600 sm:text-base font-sans">
                 Click on any destination below to view specific document requirements, validity timelines, and application procedures.
               </p>
             </div>
 
-            <div className="mt-14 space-y-8">
+            <div className="mt-12 space-y-8">
               {visaDestinations.map((dest) => (
                 <div
                   key={dest.id}
-                  className="rounded-sm border border-slate-200 bg-white p-6 sm:p-8 shadow-xs hover:border-[#0c2340] transition-colors"
+                  className="rounded-sm border border-slate-200 bg-white p-6 sm:p-8 shadow-xs hover:border-[#0c2340] transition-colors font-sans"
                 >
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                     <div className="lg:col-span-8">
                       <div className="flex flex-wrap items-center gap-3">
-                        <h3 className="font-serif text-2xl font-bold text-[#0c2340]">
+                        <h3 className="font-sans text-2xl font-bold text-[#0c2340]">
                           {dest.country}
                         </h3>
                         <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">

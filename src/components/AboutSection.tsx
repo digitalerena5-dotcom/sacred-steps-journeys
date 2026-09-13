@@ -21,15 +21,15 @@ export function AboutSection() {
               <span>Dedicated To Excellence</span>
             </div>
 
-            <h2 className="mt-4 font-serif text-3xl font-bold tracking-tight text-[#0c2340] sm:text-4xl">
+            <h2 className="mt-4 font-sans text-2xl sm:text-4xl font-bold tracking-tight text-[#0c2340]">
               About {companyInfo.name}
             </h2>
 
-            <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
+            <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg font-sans">
               {companyInfo.name} is a professional travel and visa services company providing Hajj, Umrah and international travel assistance. Our goal is to make travel planning simple, transparent and convenient for our customers.
             </p>
 
-            <ul className="mt-6 space-y-3">
+            <ul className="mt-6 space-y-3 font-sans">
               {highlights.map((item) => (
                 <li key={item} className="flex items-center gap-3 text-sm font-medium text-slate-800">
                   <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-[#0c2340] text-sky-400">
@@ -43,7 +43,7 @@ export function AboutSection() {
             <div className="mt-8">
               <Link
                 to="/about"
-                className="inline-flex items-center justify-center gap-2 rounded-sm bg-[#0c2340] px-6 py-3.5 text-sm font-bold text-white shadow-xs hover:bg-[#07182d] transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-sm bg-[#0c2340] px-6 py-3.5 text-sm font-bold text-white shadow-xs hover:bg-[#07182d] transition-colors font-sans"
               >
                 <span>Learn More</span>
                 <ArrowRight className="size-4" />
@@ -52,8 +52,8 @@ export function AboutSection() {
           </div>
 
           {/* Right: Clean Company Info Card */}
-          <div className="rounded-sm border-2 border-slate-200 bg-slate-50 p-8 sm:p-10">
-            <h3 className="font-serif text-2xl font-bold text-[#0c2340]">
+          <div className="rounded-sm border-2 border-slate-200 bg-slate-50 p-6 sm:p-10 font-sans">
+            <h3 className="font-sans text-2xl font-bold text-[#0c2340]">
               Our Ethical Standard
             </h3>
             <p className="mt-3 text-sm leading-relaxed text-slate-600">
