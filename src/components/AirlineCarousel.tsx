@@ -28,216 +28,141 @@ function AirlineLogoBadge({ airline }: { airline: AirlineItem }) {
   switch (airline.logoType) {
     case "emirates":
       return (
-        <div className="flex items-center gap-2.5">
-          <span className="flex size-7 items-center justify-center rounded-sm bg-[#D71921] text-[10px] font-black tracking-tighter text-white">
-            EK
-          </span>
-          <div className="text-left">
-            <span className="block font-sans text-base font-bold tracking-tight text-[#D71921]">
-              Emirates
-            </span>
-          </div>
-        </div>
+        <span className="font-sans text-xl font-extrabold tracking-tight text-[#D71921] select-none">
+          Emirates
+        </span>
       );
 
     case "qatar":
       return (
-        <div className="flex items-center gap-2.5">
-          <div className="flex size-7 items-center justify-center rounded-full bg-[#5C0632] text-white">
-            <span className="font-sans text-xs font-bold">Q</span>
-          </div>
-          <div className="text-left">
-            <span className="block text-xs font-black tracking-wider text-[#5C0632] uppercase">
-              QATAR
-            </span>
-            <span className="block text-[9px] font-semibold text-slate-500 tracking-tight">
-              AIRWAYS
-            </span>
-          </div>
+        <div className="text-left select-none">
+          <span className="block text-base font-black tracking-widest text-[#5C0632] uppercase leading-none">
+            QATAR
+          </span>
+          <span className="block text-[8px] font-bold text-slate-600 tracking-[0.25em] mt-0.5 uppercase">
+            AIRWAYS
+          </span>
         </div>
       );
 
     case "saudia":
       return (
-        <div className="flex items-center gap-2.5">
-          <div className="flex size-7 items-center justify-center rounded-sm bg-[#006C35] text-white font-bold text-xs">
-            🇸🇦
-          </div>
-          <div className="text-left">
-            <span className="block text-sm font-bold tracking-wide text-[#006C35]">
-              SAUDIA
-            </span>
-            <span className="block text-[9px] text-slate-500">Saudi Arabian Airlines</span>
-          </div>
+        <div className="text-left select-none">
+          <span className="block text-base font-black tracking-[0.2em] text-[#006C35] leading-none">
+            SAUDIA
+          </span>
+          <span className="block text-[8px] font-semibold text-slate-500 tracking-wider mt-0.5">
+            Saudi Arabian Airlines
+          </span>
         </div>
       );
 
     case "turkish":
       return (
-        <div className="flex items-center gap-2.5">
-          <div className="flex size-7 items-center justify-center rounded-full bg-[#C8102E] text-white">
-            <span className="text-[10px] font-black">TK</span>
-          </div>
-          <div className="text-left">
-            <span className="block text-xs font-extrabold tracking-tight text-slate-900 uppercase">
-              TURKISH
-            </span>
-            <span className="block text-[9px] font-bold text-[#C8102E] tracking-wider uppercase">
-              AIRLINES
-            </span>
-          </div>
+        <div className="text-left select-none">
+          <span className="block text-sm font-black tracking-tight text-slate-900 uppercase leading-none">
+            TURKISH
+          </span>
+          <span className="block text-[9px] font-black text-[#C8102E] tracking-widest uppercase mt-0.5">
+            AIRLINES
+          </span>
         </div>
       );
 
     case "etihad":
       return (
-        <div className="flex items-center gap-2">
-          <div className="flex size-7 items-center justify-center rounded-sm bg-[#BD8B26] text-white font-sans font-bold text-xs">
-            EY
-          </div>
-          <div className="text-left">
-            <span className="block font-sans text-sm font-bold tracking-widest text-[#855B14] uppercase">
-              ETIHAD
-            </span>
-            <span className="block text-[9px] font-semibold text-slate-500 tracking-wider">
-              AIRWAYS
-            </span>
-          </div>
+        <div className="text-left select-none">
+          <span className="block text-sm font-black tracking-[0.25em] text-[#855B14] uppercase leading-none">
+            ETIHAD
+          </span>
+          <span className="block text-[8px] font-bold text-slate-500 tracking-[0.2em] mt-0.5 uppercase">
+            AIRWAYS
+          </span>
         </div>
       );
 
     case "flydubai":
       return (
-        <div className="flex items-center gap-2">
-          <div className="flex size-7 items-center justify-center rounded-sm bg-[#F58220] text-white font-bold text-[10px]">
-            FZ
-          </div>
-          <div className="text-left">
-            <span className="font-sans text-sm font-bold tracking-tight text-[#0072CE]">
-              fly<span className="text-[#F58220]">dubai</span>
-            </span>
-          </div>
-        </div>
+        <span className="font-sans text-lg font-black tracking-tight text-[#0072CE] select-none">
+          fly<span className="text-[#F58220]">dubai</span>
+        </span>
       );
 
     case "singapore":
       return (
-        <div className="flex items-center gap-2">
-          <div className="flex size-7 items-center justify-center rounded-sm bg-[#00266B] text-[#FFC72C] font-bold text-xs">
-            SQ
-          </div>
-          <div className="text-left">
-            <span className="block text-[11px] font-black tracking-wider text-[#00266B] uppercase">
-              SINGAPORE
-            </span>
-            <span className="block text-[9px] font-bold text-[#8A6A00] tracking-widest">
-              AIRLINES
-            </span>
-          </div>
+        <div className="text-left select-none">
+          <span className="block text-sm font-black tracking-widest text-[#00266B] uppercase leading-none">
+            SINGAPORE
+          </span>
+          <span className="block text-[8px] font-extrabold text-[#997000] tracking-[0.2em] mt-0.5 uppercase">
+            AIRLINES
+          </span>
         </div>
       );
 
     case "british":
       return (
-        <div className="flex items-center gap-2">
-          <div className="flex size-7 items-center justify-center rounded-sm bg-[#075AAA] text-white font-bold text-xs">
-            BA
-          </div>
-          <div className="text-left">
-            <span className="block text-xs font-sans font-bold tracking-wide text-[#075AAA] uppercase">
-              BRITISH AIRWAYS
-            </span>
-          </div>
+        <div className="text-left select-none">
+          <span className="block text-sm font-sans font-black tracking-[0.15em] text-[#075AAA] uppercase leading-none">
+            BRITISH AIRWAYS
+          </span>
         </div>
       );
 
     case "lufthansa":
       return (
-        <div className="flex items-center gap-2">
-          <div className="flex size-7 items-center justify-center rounded-full border-2 border-[#05164D] bg-[#FFAD00] text-[#05164D] font-black text-xs">
-            LH
-          </div>
-          <div className="text-left">
-            <span className="block text-xs font-bold text-[#05164D] tracking-tight">
-              Lufthansa
-            </span>
-          </div>
-        </div>
+        <span className="block text-base font-black tracking-tight text-[#05164D] select-none">
+          Lufthansa
+        </span>
       );
 
     case "klm":
       return (
-        <div className="flex items-center gap-2">
-          <div className="flex size-7 items-center justify-center rounded-sm bg-[#00A1DE] text-white font-bold text-xs">
-            👑
-          </div>
-          <div className="text-left">
-            <span className="block text-base font-black tracking-widest text-[#00A1DE]">
-              KLM
-            </span>
-          </div>
+        <div className="text-left select-none flex items-center gap-1.5">
+          <span className="text-base leading-none">👑</span>
+          <span className="text-lg font-black tracking-widest text-[#00A1DE]">
+            KLM
+          </span>
         </div>
       );
 
     case "cathay":
       return (
-        <div className="flex items-center gap-2">
-          <div className="flex size-7 items-center justify-center rounded-sm bg-[#006564] text-white font-bold text-xs">
-            CX
-          </div>
-          <div className="text-left">
-            <span className="block text-xs font-bold text-[#006564] tracking-wider uppercase">
-              CATHAY PACIFIC
-            </span>
-          </div>
-        </div>
+        <span className="block text-sm font-black text-[#006564] tracking-[0.2em] uppercase select-none">
+          CATHAY PACIFIC
+        </span>
       );
 
     case "qantas":
       return (
-        <div className="flex items-center gap-2">
-          <div className="flex size-7 items-center justify-center rounded-sm bg-[#E40000] text-white font-bold text-xs">
-            QF
-          </div>
-          <div className="text-left">
-            <span className="block text-sm font-black italic tracking-tight text-[#E40000]">
-              QANTAS
-            </span>
-          </div>
-        </div>
+        <span className="block text-lg font-black italic tracking-tighter text-[#E40000] select-none">
+          QANTAS
+        </span>
       );
 
     case "american":
       return (
-        <div className="flex items-center gap-2">
-          <div className="flex size-7 items-center justify-center rounded-sm bg-[#0078D2] text-white font-bold text-xs">
-            AA
-          </div>
-          <div className="text-left">
-            <span className="block text-xs font-bold text-slate-800 tracking-tight">
-              American Airlines
-            </span>
-          </div>
+        <div className="text-left select-none">
+          <span className="block text-sm font-black text-[#0078D2] tracking-wide select-none uppercase">
+            American Airlines
+          </span>
         </div>
       );
 
     case "pia":
       return (
-        <div className="flex items-center gap-2">
-          <div className="flex size-7 items-center justify-center rounded-sm bg-[#02492F] text-[#F3C300] font-bold text-xs">
-            PK
-          </div>
-          <div className="text-left">
-            <span className="block text-base font-black tracking-widest text-[#02492F]">
-              PIA
-            </span>
-            <span className="block text-[8px] text-slate-500 font-medium">Pakistan Int. Airlines</span>
-          </div>
+        <div className="text-left select-none">
+          <span className="block text-xl font-black tracking-widest text-[#02492F] leading-none">
+            PIA
+          </span>
+          <span className="block text-[8px] text-slate-500 font-semibold tracking-wider mt-0.5">
+            Pakistan Int. Airlines
+          </span>
         </div>
       );
 
     default:
-      return <span>{airline.name}</span>;
+      return <span className="font-bold text-slate-800 select-none">{airline.name}</span>;
   }
 }
 
@@ -246,7 +171,7 @@ export function AirlineCarousel() {
   const list = [...airlines, ...airlines];
 
   return (
-    <section id="airlines" className="bg-gradient-to-b from-sky-50/40 via-white to-sky-50/30 py-14 sm:py-16 text-slate-800 overflow-hidden border-y border-slate-200 scroll-mt-24">
+    <section id="airlines" className="bg-gradient-to-b from-sky-50/40 via-white to-sky-50/30 py-14 sm:py-16 text-slate-800 overflow-hidden border-y border-slate-200 scroll-mt-24 font-sans">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header matching light theme */}
         <div className="text-center max-w-3xl mx-auto">
@@ -284,13 +209,13 @@ export function AirlineCarousel() {
         </div>
       </div>
 
-      {/* Infinite Smooth Carousel */}
-      <div className="mt-8 sm:mt-10 relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-        <div className="animate-marquee gap-3 sm:gap-5 py-2">
+      {/* Infinite Seamless Transparent Carousel */}
+      <div className="mt-10 sm:mt-12 relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+        <div className="animate-marquee gap-8 sm:gap-14 py-4 items-center flex">
           {list.map((airline, idx) => (
             <div
               key={`${airline.code}-${idx}`}
-              className="flex h-14 sm:h-16 min-w-[175px] sm:min-w-[210px] shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white px-3.5 sm:px-5 shadow-xs transition-all hover:scale-105 hover:border-blue-500 hover:shadow-md"
+              className="flex h-12 sm:h-14 shrink-0 items-center justify-center bg-transparent px-3 sm:px-5 transition-transform duration-200 hover:scale-110 cursor-pointer"
             >
               <AirlineLogoBadge airline={airline} />
             </div>
