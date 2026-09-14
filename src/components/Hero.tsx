@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import {
   CheckCircle2,
   ShieldCheck,
@@ -8,7 +8,6 @@ import {
   Plane,
   Package,
   ArrowDown,
-  MapPin,
   Sparkles,
   ChevronLeft,
   ChevronRight,
@@ -144,8 +143,6 @@ const heroSlides: HeroSlide[] = [
 
 export function Hero() {
   const [activeSlide, setActiveSlide] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
 
   const prevSlide = () => {
     setActiveSlide((prev) => (prev === 0 ? heroSlides.length - 1 : prev - 1));
@@ -155,16 +152,13 @@ export function Hero() {
     setActiveSlide((prev) => (prev + 1) % heroSlides.length);
   };
 
+  // Auto-advance continuously every 3 seconds without stopping or requiring clicks
   useEffect(() => {
-    if (!isPaused) {
-      timerRef.current = setInterval(() => {
-        nextSlide();
-      }, 6500);
-    }
-    return () => {
-      if (timerRef.current) clearInterval(timerRef.current);
-    };
-  }, [isPaused]);
+    const timer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % heroSlides.length);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, []);
 
   const current = heroSlides[activeSlide];
 
@@ -203,43 +197,41 @@ export function Hero() {
     <section
       id="top"
       className="relative isolate overflow-hidden bg-slate-100 pt-20 sm:pt-24 lg:pt-28 border-b border-slate-200"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
     >
-      {/* 5 Banner Images in Smooth Crossfading Carousel */}
+      {/* 5 Banner Images in an Authentic Sliding Carousel Track (Slides Every 3 Seconds) */}
       <div className="absolute inset-0 size-full overflow-hidden pointer-events-none">
-        {heroSlides.map((slide, idx) => (
-          <div
-            key={slide.id}
-            className={`absolute inset-0 size-full transition-opacity duration-1000 ease-in-out ${
-              activeSlide === idx ? "opacity-100 z-0" : "opacity-0 z-[-1]"
-            }`}
-          >
-            <img
-              src={slide.image}
-              alt={`${slide.country} - ${slide.destination}`}
-              width={1920}
-              height={1080}
-              fetchPriority={idx === 0 ? "high" : "low"}
-              className="size-full object-cover object-center scale-100 transition-transform duration-10000 ease-out"
-            />
-          </div>
-        ))}
+        <div
+          className="flex size-full transition-transform duration-700 ease-in-out"
+          style={{ transform: `translateX(-${activeSlide * 100}%)` }}
+        >
+          {heroSlides.map((slide) => (
+            <div key={slide.id} className="relative min-w-full h-full shrink-0">
+              <img
+                src={slide.image}
+                alt={`${slide.country} - ${slide.destination}`}
+                width={1920}
+                height={1080}
+                fetchPriority="high"
+                className="size-full object-cover object-center"
+              />
+            </div>
+          ))}
+        </div>
       </div>
 
       {/* Luminous Light Gradient Overlays for Supreme UI/UX Legibility */}
       <div
-        className="absolute inset-0 bg-gradient-to-r from-white via-white/95 to-white/40 lg:from-white lg:via-white/85 lg:to-transparent/20"
+        className="absolute inset-0 bg-gradient-to-r from-white via-white/95 to-white/40 lg:from-white lg:via-white/85 lg:to-transparent/20 pointer-events-none"
         aria-hidden="true"
       />
       <div
-        className="absolute inset-0 bg-gradient-to-b from-white/70 via-transparent to-white/95"
+        className="absolute inset-0 bg-gradient-to-b from-white/70 via-transparent to-white/95 pointer-events-none"
         aria-hidden="true"
       />
 
       {/* Main Container */}
       <div className="relative mx-auto flex min-h-[75vh] max-w-7xl flex-col justify-center px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
-        {/* Country Quick Selector Pills */}
+        {/* Country Quick Selector Bar & Controls */}
         <div className="mb-4 sm:mb-6 flex items-center justify-between gap-3 flex-wrap">
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-1 hidden sm:inline">
@@ -253,7 +245,7 @@ export function Hero() {
                   onClick={() => setActiveSlide(idx)}
                   className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition-all shrink-0 ${
                     activeSlide === idx
-                      ? "bg-[#0c2340] text-white shadow-sm"
+                      ? "bg-[#0c2340] text-white shadow-sm ring-2 ring-blue-400/40"
                       : "bg-white/95 text-slate-700 hover:bg-slate-100 border border-slate-200"
                   }`}
                 >
@@ -300,17 +292,17 @@ export function Hero() {
               </div>
 
               {/* Dynamic Slide Headline */}
-              <h1 className="mt-3.5 sm:mt-4 font-sans text-2xl font-black tracking-tight text-[#0c2340] sm:text-4xl lg:text-5xl leading-snug sm:leading-tight transition-all duration-300">
+              <h1 className="mt-3.5 sm:mt-4 font-sans text-2xl font-black tracking-tight text-[#0c2340] sm:text-4xl lg:text-5xl leading-snug sm:leading-tight transition-all duration-500">
                 {current.title}
               </h1>
 
               {/* Dynamic Slide Subtitle */}
-              <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:mt-4 sm:text-base font-sans font-normal">
+              <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:mt-4 sm:text-base font-sans font-normal transition-all duration-500">
                 {current.subtitle}
               </p>
 
               {/* International Ticketing Highlights for Current Country */}
-              <div className="mt-4 sm:mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2 font-sans">
+              <div className="mt-4 sm:mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2 font-sans transition-all duration-500">
                 {current.ticketingHighlights.map((feat, i) => (
                   <div
                     key={i}
@@ -403,7 +395,7 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Right Column: Dynamic Floating Destination Card & Live Switcher */}
+          {/* Right Column: Dynamic Floating Destination Card & 3-Second Active Progress Indicator */}
           <div className="lg:col-span-4 flex flex-col items-start lg:items-end justify-end mt-4 lg:mt-0">
             <div className="rounded-xl border border-white/80 bg-white/95 backdrop-blur-md p-4 sm:p-5 shadow-xl text-left w-full max-w-sm transition-all duration-300">
               <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
@@ -428,25 +420,34 @@ export function Hero() {
                 </div>
               </div>
 
+              {/* 3-Second Progress Bar Line */}
+              <div className="mt-3 w-full bg-slate-100 h-1 rounded-full overflow-hidden">
+                <div
+                  key={activeSlide}
+                  className="h-full bg-blue-600 rounded-full animate-pulse transition-all"
+                  style={{ width: "100%" }}
+                />
+              </div>
+
               {/* Slide Progress Dots & Switchers */}
-              <div className="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between gap-2">
+              <div className="mt-3 pt-2.5 border-t border-slate-200 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5">
                   {heroSlides.map((s, idx) => (
                     <button
                       key={s.id}
                       onClick={() => setActiveSlide(idx)}
                       aria-label={`View ${s.country} banner`}
-                      className={`h-2.5 rounded-full transition-all duration-300 ${
+                      className={`h-2 rounded-full transition-all duration-300 ${
                         activeSlide === idx
                           ? "w-7 bg-[#0c2340]"
-                          : "w-2.5 bg-slate-300 hover:bg-slate-400"
+                          : "w-2 bg-slate-300 hover:bg-slate-400"
                       }`}
                     />
                   ))}
                 </div>
                 <span className="text-[11px] font-bold text-blue-800 flex items-center gap-1">
                   <Sparkles className="size-3 text-amber-500" />
-                  <span>{activeSlide + 1} of 5</span>
+                  <span>{activeSlide + 1} of 5 (3s)</span>
                 </span>
               </div>
             </div>
