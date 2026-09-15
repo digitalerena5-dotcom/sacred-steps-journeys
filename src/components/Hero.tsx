@@ -196,7 +196,7 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative isolate overflow-hidden bg-slate-100 pt-20 sm:pt-24 lg:pt-28 border-b border-slate-200"
+      className="relative isolate overflow-hidden bg-slate-100 pt-28 sm:pt-32 lg:pt-36 border-b border-slate-200"
     >
       {/* 5 Banner Images in an Authentic Sliding Carousel Track (Slides Every 3 Seconds) */}
       <div className="absolute inset-0 size-full overflow-hidden pointer-events-none">
@@ -230,7 +230,7 @@ export function Hero() {
       />
 
       {/* Main Container */}
-      <div className="relative mx-auto flex min-h-[75vh] max-w-7xl flex-col justify-center px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
+      <div className="relative mx-auto flex max-w-7xl flex-col px-4 pb-10 pt-3 sm:px-6 sm:pb-14 sm:pt-4 lg:px-8 lg:pb-16 lg:pt-6">
         {/* Country Quick Selector Bar & Controls */}
         <div className="mb-4 sm:mb-6 flex items-center justify-between gap-3 flex-wrap">
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
@@ -275,10 +275,9 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          {/* Left Column: Dynamic Service Highlights */}
-          <div className="lg:col-span-8 max-w-2xl">
-            <div className="rounded-2xl bg-white/70 sm:bg-white/60 lg:bg-transparent backdrop-blur-xs lg:backdrop-blur-none p-4 sm:p-6 lg:p-0 border border-white/60 lg:border-none shadow-sm lg:shadow-none">
+        {/* Main Content: Dynamic Service Highlights (Unobstructed View of Hero Images) */}
+        <div className="max-w-2xl lg:max-w-3xl">
+          <div className="rounded-2xl bg-white/70 sm:bg-white/60 lg:bg-transparent backdrop-blur-xs lg:backdrop-blur-none p-4 sm:p-6 lg:p-0 border border-white/60 lg:border-none shadow-sm lg:shadow-none">
               {/* Service & Regulatory Badge */}
               <div className="flex flex-wrap items-center gap-2">
                 <div className="inline-flex items-center gap-1.5 rounded-full border border-blue-300 bg-white/95 px-3 py-1 text-[11px] sm:text-xs font-semibold text-[#0c2340] shadow-xs">
@@ -394,66 +393,7 @@ export function Hero() {
               </div>
             </div>
           </div>
-
-          {/* Right Column: Dynamic Floating Destination Card & 3-Second Active Progress Indicator */}
-          <div className="lg:col-span-4 flex flex-col items-start lg:items-end justify-end mt-4 lg:mt-0">
-            <div className="rounded-xl border border-white/80 bg-white/95 backdrop-blur-md p-4 sm:p-5 shadow-xl text-left w-full max-w-sm transition-all duration-300">
-              <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-                <div className="flex items-center gap-2 text-xs font-bold text-blue-900">
-                  <div className="flex size-6 items-center justify-center rounded-full bg-[#0c2340]/10 text-[#0c2340]">
-                    <current.icon className="size-3.5" />
-                  </div>
-                  <span>{current.country}</span>
-                </div>
-                <span className="rounded-full bg-blue-50 px-2 py-0.5 text-[10px] font-bold text-blue-800 border border-blue-200">
-                  {current.airportCodes}
-                </span>
-              </div>
-
-              <div className="mt-3">
-                <p className="text-sm font-black text-[#0c2340] leading-tight">
-                  {current.destination}
-                </p>
-                <div className="mt-2 flex items-center gap-1.5 text-xs text-slate-600">
-                  <Globe2 className="size-3.5 text-blue-600 shrink-0" />
-                  <span>Departures from LHE, KHI, ISB, MUX &amp; PEW</span>
-                </div>
-              </div>
-
-              {/* 3-Second Progress Bar Line */}
-              <div className="mt-3 w-full bg-slate-100 h-1 rounded-full overflow-hidden">
-                <div
-                  key={activeSlide}
-                  className="h-full bg-blue-600 rounded-full animate-pulse transition-all"
-                  style={{ width: "100%" }}
-                />
-              </div>
-
-              {/* Slide Progress Dots & Switchers */}
-              <div className="mt-3 pt-2.5 border-t border-slate-200 flex items-center justify-between gap-2">
-                <div className="flex items-center gap-1.5">
-                  {heroSlides.map((s, idx) => (
-                    <button
-                      key={s.id}
-                      onClick={() => setActiveSlide(idx)}
-                      aria-label={`View ${s.country} banner`}
-                      className={`h-2 rounded-full transition-all duration-300 ${
-                        activeSlide === idx
-                          ? "w-7 bg-[#0c2340]"
-                          : "w-2 bg-slate-300 hover:bg-slate-400"
-                      }`}
-                    />
-                  ))}
-                </div>
-                <span className="text-[11px] font-bold text-blue-800 flex items-center gap-1">
-                  <Sparkles className="size-3 text-amber-500" />
-                  <span>{activeSlide + 1} of 5 (3s)</span>
-                </span>
-              </div>
-            </div>
-          </div>
         </div>
-      </div>
-    </section>
+      </section>
   );
 }
