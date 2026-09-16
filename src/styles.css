@@ -56,37 +56,39 @@
 }
 
 :root {
-  --radius: 4px;
+  --radius: 8px;
+  --radius-card: 18px;
 
-  --emerald-deep: oklch(0.24 0.06 250); /* Deep Navafly Navy Blue #0c2340 */
-  --emerald-royal: oklch(0.48 0.16 255); /* Royal Aviation Blue #1d4ed8 */
-  --gold: oklch(0.55 0.18 255); /* Replaced old gold with Vibrant Aviation Blue #2563eb */
-  --sand: oklch(0.92 0.02 245); /* Cool slate #e2e8f0 */
-  --ivory: oklch(0.985 0.005 240); /* Crisp clean white #f8fafc */
-  --sand-soft: oklch(0.96 0.01 245); /* Soft sky-ice tint #f0f7ff */
-  --ink: oklch(0.20 0.04 250); /* Rich Navy Slate #0c2340 */
-  --ink-soft: oklch(0.45 0.03 245); /* Cool slate text #475569 */
-  --surface: oklch(1 0 0);
+  /* Premium Travel Brand Color Palette */
+  --color-primary-navy: #071B36;
+  --color-secondary-blue: #1455A0;
+  --color-accent-gold: #C9A227;
+  --color-page-bg: #F7F9FC;
+  --color-pure-white: #FFFFFF;
+  --color-text-main: #172033;
+  --color-text-muted: #64748B;
+  --color-border-subtle: #E2E8F0;
 
-  --background: var(--ivory);
-  --foreground: var(--ink);
-  --card: oklch(1 0 0);
-  --card-foreground: var(--ink);
-  --popover: oklch(1 0 0);
-  --popover-foreground: var(--ink);
-  --primary: var(--emerald-deep);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: var(--sand-soft);
-  --secondary-foreground: var(--emerald-deep);
-  --muted: var(--sand-soft);
-  --muted-foreground: var(--ink-soft);
-  --accent: var(--emerald-royal);
-  --accent-foreground: oklch(1 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.24 0.06 250 / 0.14);
-  --input: oklch(0.24 0.06 250 / 0.18);
-  --ring: var(--emerald-royal);
+  --background: #F7F9FC;
+  --foreground: #172033;
+  --card: #FFFFFF;
+  --card-foreground: #172033;
+  --popover: #FFFFFF;
+  --popover-foreground: #172033;
+  --primary: #071B36;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F1F5F9;
+  --secondary-foreground: #071B36;
+  --muted: #F1F5F9;
+  --muted-foreground: #64748B;
+  --accent: #1455A0;
+  --accent-foreground: #FFFFFF;
+  --gold: #C9A227;
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+  --border: #E2E8F0;
+  --input: #CBD5E1;
+  --ring: #1455A0;
 }
 
 @layer base {
