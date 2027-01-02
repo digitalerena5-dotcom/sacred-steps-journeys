@@ -8,7 +8,6 @@ const navItems = [
   { label: "Home", href: "/#top" },
   { label: "Hajj", href: "/#hajj" },
   { label: "Umrah", href: "/#packages" },
-  { label: "Holiday Tours", href: "/#international-tours" },
   { label: "Flights", href: "/#flights" },
   { label: "Hotels", href: "/#services" },
   { label: "Visa", href: "/#services" },

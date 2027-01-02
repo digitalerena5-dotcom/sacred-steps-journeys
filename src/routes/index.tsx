@@ -4,7 +4,6 @@ import { Hero } from "@/components/Hero";
 import { QuickServices } from "@/components/QuickServices";
 import { HajjUmrahSection } from "@/components/HajjUmrahSection";
 import { PopularPackagesSection } from "@/components/PopularPackagesSection";
-import { InternationalToursSection } from "@/components/InternationalToursSection";
 import { AirlineCarousel } from "@/components/AirlineCarousel";
 import { PromotionalAdCarousel } from "@/components/PromotionalAdCarousel";
 import { UmrahFlyerCarousel } from "@/components/UmrahFlyerCarousel";
@@ -75,12 +74,11 @@ function IndexPage() {
       <Header />
       <main>
         <Hero />
-        <QuickServices />
         <UmrahFlyerCarousel />
+        <QuickServices />
         <PromotionalAdCarousel />
         <HajjUmrahSection />
         <PopularPackagesSection />
-        <InternationalToursSection />
         <AirlineCarousel />
         <WhyChooseUs />
         <HowItWorksSection />
